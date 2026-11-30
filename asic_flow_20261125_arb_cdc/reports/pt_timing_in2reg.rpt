@@ -7,10 +7,127 @@ Report : timing
 	-sort_by slack
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 17:46:02 2026
+Date   : Mon Nov 30 13:55:17 2026
 ****************************************
 
 Warning: There are 3 invalid end points for constrained paths. (UITE-416)
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[0]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4365/ZN (INV_X1)                                     0.1255     1.5256 f
+  U4366/ZN (NOR2_X1)                                    0.1196     1.6453 r
+  U4367/ZN (NAND2_X1)                                   0.0575     1.7027 f
+  U4368/ZN (AOI21_X1)                                   0.0634     1.7662 r
+  U4372/ZN (AOI211_X1)                                  0.0302     1.7963 f
+  U4373/ZN (OAI211_X1)                                  0.0426     1.8389 r
+  u_core/u_arb_regs/rdata_r_reg[0]/D (DFF_X1)           0.0090     1.8480 r
+  data arrival time                                                1.8480
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[0]/CK (DFF_X1)                     3.9000 r
+  library setup time                                   -0.0294     3.8706
+  data required time                                               3.8706
+  ------------------------------------------------------------------------------
+  data required time                                               3.8706
+  data arrival time                                               -1.8480
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0226
+
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[1]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4365/ZN (INV_X1)                                     0.1255     1.5256 f
+  U4366/ZN (NOR2_X1)                                    0.1196     1.6453 r
+  U4367/ZN (NAND2_X1)                                   0.0575     1.7027 f
+  U4385/ZN (AOI21_X1)                                   0.0634     1.7662 r
+  U4386/ZN (AOI211_X1)                                  0.0302     1.7963 f
+  U4387/ZN (OAI211_X1)                                  0.0426     1.8389 r
+  u_core/u_arb_regs/rdata_r_reg[1]/D (DFF_X1)           0.0090     1.8480 r
+  data arrival time                                                1.8480
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[1]/CK (DFF_X1)                     3.9000 r
+  library setup time                                   -0.0294     3.8706
+  data required time                                               3.8706
+  ------------------------------------------------------------------------------
+  data required time                                               3.8706
+  data arrival time                                               -1.8480
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0226
+
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[19]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4354/ZN (INV_X1)                                     0.0882     1.4884 f
+  U4409/ZN (NOR2_X1)                                    0.1530     1.6413 r
+  U4566/ZN (INV_X1)                                     0.0500     1.6913 f
+  U4629/ZN (OAI22_X1)                                   0.0682     1.7595 r
+  U4630/ZN (AOI221_X1)                                  0.0313     1.7908 f
+  U4631/ZN (OAI211_X1)                                  0.0448     1.8357 r
+  u_core/u_arb_regs/rdata_r_reg[19]/D (DFF_X1)          0.0090     1.8447 r
+  data arrival time                                                1.8447
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[19]/CK (DFF_X1)                    3.9000 r
+  library setup time                                   -0.0302     3.8698
+  data required time                                               3.8698
+  ------------------------------------------------------------------------------
+  data required time                                               3.8698
+  data arrival time                                               -1.8447
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0251
+
 
   Startpoint: s_axil_wvalid
                (input port clocked by clk)
@@ -25,22 +142,20 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   clock network delay (ideal)                           0.0000     0.0000
   input external delay                                  1.0000     1.0000 r
   s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2935/ZN (AOI22_X1)                                   0.0556     1.9146 f
-  U2936/ZN (OAI21_X1)                                   0.0371     1.9517 r
-  u_core/u_arb_regs/af_thresh1_o_reg[0]/D (DFFR_X1)     0.0090     1.9607 r
-  data arrival time                                                1.9607
+  U2364/ZN (INV_X1)                                     0.0255     1.0283 f
+  U2370/ZN (NOR2_X2)                                    0.1628     1.1911 r
+  U2371/ZN (NOR2_X1)                                    0.0498     1.2409 f
+  U2534/ZN (NOR2_X1)                                    0.0554     1.2964 r
+  U2535/ZN (OAI221_X1)                                  0.0503     1.3467 f
+  U2536/ZN (AOI21_X1)                                   0.0675     1.4141 r
+  U2693/ZN (OAI221_X1)                                  0.0519     1.4661 f
+  U2694/ZN (NOR3_X1)                                    0.0841     1.5502 r
+  U2696/ZN (INV_X1)                                     0.0569     1.6071 f
+  U2697/ZN (NOR2_X1)                                    0.1361     1.7432 r
+  U2698/ZN (AOI22_X1)                                   0.0443     1.7874 f
+  U2699/ZN (OAI21_X1)                                   0.0393     1.8267 r
+  u_core/u_arb_regs/af_thresh1_o_reg[0]/D (DFFR_X1)     0.0090     1.8357 r
+  data arrival time                                                1.8357
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -51,9 +166,126 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   data required time                                               3.8684
   ------------------------------------------------------------------------------
   data required time                                               3.8684
-  data arrival time                                               -1.9607
+  data arrival time                                               -1.8357
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9077
+  slack (MET)                                                      2.0327
+
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[25]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4354/ZN (INV_X1)                                     0.0882     1.4884 f
+  U4568/ZN (NOR2_X1)                                    0.1543     1.6426 r
+  U4569/ZN (INV_X1)                                     0.0433     1.6859 f
+  U4683/ZN (OAI22_X1)                                   0.0658     1.7518 r
+  U4684/ZN (AOI211_X1)                                  0.0313     1.7831 f
+  U4685/ZN (OAI221_X1)                                  0.0413     1.8244 r
+  u_core/u_arb_regs/rdata_r_reg[25]/D (DFF_X1)          0.0090     1.8334 r
+  data arrival time                                                1.8334
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[25]/CK (DFF_X1)                    3.9000 r
+  library setup time                                   -0.0335     3.8665
+  data required time                                               3.8665
+  ------------------------------------------------------------------------------
+  data required time                                               3.8665
+  data arrival time                                               -1.8334
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0331
+
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[13]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4354/ZN (INV_X1)                                     0.0882     1.4884 f
+  U4409/ZN (NOR2_X1)                                    0.1530     1.6413 r
+  U4566/ZN (INV_X1)                                     0.0500     1.6913 f
+  U4567/ZN (OAI22_X1)                                   0.0679     1.7592 r
+  U4571/ZN (AOI211_X1)                                  0.0320     1.7912 f
+  U4572/ZN (NAND3_X1)                                   0.0378     1.8290 r
+  u_core/u_arb_regs/rdata_r_reg[13]/D (DFF_X1)          0.0090     1.8381 r
+  data arrival time                                                1.8381
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[13]/CK (DFF_X1)                    3.9000 r
+  library setup time                                   -0.0278     3.8722
+  data required time                                               3.8722
+  ------------------------------------------------------------------------------
+  data required time                                               3.8722
+  data arrival time                                               -1.8381
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0341
+
+
+  Startpoint: s_axil_araddr[8]
+               (input port clocked by clk)
+  Endpoint: u_core/u_arb_regs/rdata_r_reg[31]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  1.0000     1.0000 r
+  s_axil_araddr[8] (in)                                 0.0080     1.0080 r
+  U4247/ZN (NAND4_X1)                                   0.0618     1.0698 f
+  U4349/ZN (NOR2_X1)                                    0.1725     1.2423 r
+  U2310/Z (CLKBUF_X1)                                   0.1578     1.4002 r
+  U4354/ZN (INV_X1)                                     0.0882     1.4884 f
+  U4402/ZN (NOR2_X1)                                    0.1445     1.6328 r
+  U4403/ZN (INV_X1)                                     0.0517     1.6846 f
+  U4737/ZN (OAI22_X1)                                   0.0675     1.7521 r
+  U4738/ZN (AOI211_X1)                                  0.0312     1.7833 f
+  U4739/ZN (OAI211_X1)                                  0.0432     1.8265 r
+  u_core/u_arb_regs/rdata_r_reg[31]/D (DFF_X1)          0.0090     1.8355 r
+  data arrival time                                                1.8355
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  u_core/u_arb_regs/rdata_r_reg[31]/CK (DFF_X1)                    3.9000 r
+  library setup time                                   -0.0302     3.8698
+  data required time                                               3.8698
+  ------------------------------------------------------------------------------
+  data required time                                               3.8698
+  data arrival time                                               -1.8355
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      2.0343
 
 
   Startpoint: s_axil_wvalid
@@ -69,22 +301,20 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   clock network delay (ideal)                           0.0000     0.0000
   input external delay                                  1.0000     1.0000 r
   s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2938/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2939/ZN (OAI21_X1)                                   0.0365     1.9409 r
-  u_core/u_arb_regs/af_thresh1_o_reg[1]/D (DFFR_X1)     0.0090     1.9499 r
-  data arrival time                                                1.9499
+  U2364/ZN (INV_X1)                                     0.0255     1.0283 f
+  U2370/ZN (NOR2_X2)                                    0.1628     1.1911 r
+  U2371/ZN (NOR2_X1)                                    0.0498     1.2409 f
+  U2534/ZN (NOR2_X1)                                    0.0554     1.2964 r
+  U2535/ZN (OAI221_X1)                                  0.0503     1.3467 f
+  U2536/ZN (AOI21_X1)                                   0.0675     1.4141 r
+  U2693/ZN (OAI221_X1)                                  0.0519     1.4661 f
+  U2694/ZN (NOR3_X1)                                    0.0841     1.5502 r
+  U2696/ZN (INV_X1)                                     0.0569     1.6071 f
+  U2697/ZN (NOR2_X1)                                    0.1361     1.7432 r
+  U2701/ZN (AOI22_X1)                                   0.0454     1.7886 f
+  U2702/ZN (OAI21_X1)                                   0.0365     1.8251 r
+  u_core/u_arb_regs/af_thresh1_o_reg[1]/D (DFFR_X1)     0.0090     1.8340 r
+  data arrival time                                                1.8340
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -95,9 +325,9 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   data required time                                               3.8684
   ------------------------------------------------------------------------------
   data required time                                               3.8684
-  data arrival time                                               -1.9499
+  data arrival time                                               -1.8340
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9185
+  slack (MET)                                                      2.0344
 
 
   Startpoint: s_axil_wvalid
@@ -113,22 +343,20 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   clock network delay (ideal)                           0.0000     0.0000
   input external delay                                  1.0000     1.0000 r
   s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2947/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2948/ZN (OAI21_X1)                                   0.0365     1.9409 r
-  u_core/u_arb_regs/af_thresh1_o_reg[4]/D (DFFR_X1)     0.0090     1.9499 r
-  data arrival time                                                1.9499
+  U2364/ZN (INV_X1)                                     0.0255     1.0283 f
+  U2370/ZN (NOR2_X2)                                    0.1628     1.1911 r
+  U2371/ZN (NOR2_X1)                                    0.0498     1.2409 f
+  U2534/ZN (NOR2_X1)                                    0.0554     1.2964 r
+  U2535/ZN (OAI221_X1)                                  0.0503     1.3467 f
+  U2536/ZN (AOI21_X1)                                   0.0675     1.4141 r
+  U2693/ZN (OAI221_X1)                                  0.0519     1.4661 f
+  U2694/ZN (NOR3_X1)                                    0.0841     1.5502 r
+  U2696/ZN (INV_X1)                                     0.0569     1.6071 f
+  U2697/ZN (NOR2_X1)                                    0.1361     1.7432 r
+  U2710/ZN (AOI22_X1)                                   0.0454     1.7886 f
+  U2711/ZN (OAI21_X1)                                   0.0365     1.8251 r
+  u_core/u_arb_regs/af_thresh1_o_reg[4]/D (DFFR_X1)     0.0090     1.8340 r
+  data arrival time                                                1.8340
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -139,9 +367,9 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   data required time                                               3.8684
   ------------------------------------------------------------------------------
   data required time                                               3.8684
-  data arrival time                                               -1.9499
+  data arrival time                                               -1.8340
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9185
+  slack (MET)                                                      2.0344
 
 
   Startpoint: s_axil_wvalid
@@ -157,22 +385,20 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   clock network delay (ideal)                           0.0000     0.0000
   input external delay                                  1.0000     1.0000 r
   s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2950/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2951/ZN (OAI21_X1)                                   0.0365     1.9409 r
-  u_core/u_arb_regs/af_thresh1_o_reg[5]/D (DFFR_X1)     0.0090     1.9499 r
-  data arrival time                                                1.9499
+  U2364/ZN (INV_X1)                                     0.0255     1.0283 f
+  U2370/ZN (NOR2_X2)                                    0.1628     1.1911 r
+  U2371/ZN (NOR2_X1)                                    0.0498     1.2409 f
+  U2534/ZN (NOR2_X1)                                    0.0554     1.2964 r
+  U2535/ZN (OAI221_X1)                                  0.0503     1.3467 f
+  U2536/ZN (AOI21_X1)                                   0.0675     1.4141 r
+  U2693/ZN (OAI221_X1)                                  0.0519     1.4661 f
+  U2694/ZN (NOR3_X1)                                    0.0841     1.5502 r
+  U2696/ZN (INV_X1)                                     0.0569     1.6071 f
+  U2697/ZN (NOR2_X1)                                    0.1361     1.7432 r
+  U2713/ZN (AOI22_X1)                                   0.0454     1.7886 f
+  U2714/ZN (OAI21_X1)                                   0.0365     1.8251 r
+  u_core/u_arb_regs/af_thresh1_o_reg[5]/D (DFFR_X1)     0.0090     1.8340 r
+  data arrival time                                                1.8340
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -183,269 +409,9 @@ Warning: There are 3 invalid end points for constrained paths. (UITE-416)
   data required time                                               3.8684
   ------------------------------------------------------------------------------
   data required time                                               3.8684
-  data arrival time                                               -1.9499
+  data arrival time                                               -1.8340
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9185
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/af_thresh1_o_reg[6]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2953/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2954/ZN (OAI21_X1)                                   0.0365     1.9409 r
-  u_core/u_arb_regs/af_thresh1_o_reg[6]/D (DFFR_X1)     0.0090     1.9499 r
-  data arrival time                                                1.9499
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/af_thresh1_o_reg[6]/CK (DFFR_X1)               3.9000 r
-  library setup time                                   -0.0316     3.8684
-  data required time                                               3.8684
-  ------------------------------------------------------------------------------
-  data required time                                               3.8684
-  data arrival time                                               -1.9499
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9185
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/af_thresh1_o_reg[7]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2956/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2957/ZN (OAI21_X1)                                   0.0365     1.9409 r
-  u_core/u_arb_regs/af_thresh1_o_reg[7]/D (DFFR_X1)     0.0090     1.9499 r
-  data arrival time                                                1.9499
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/af_thresh1_o_reg[7]/CK (DFFR_X1)               3.9000 r
-  library setup time                                   -0.0316     3.8684
-  data required time                                               3.8684
-  ------------------------------------------------------------------------------
-  data required time                                               3.8684
-  data arrival time                                               -1.9499
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9185
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/af_thresh1_o_reg[2]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2941/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2942/ZN (OAI21_X1)                                   0.0366     1.9410 r
-  u_core/u_arb_regs/af_thresh1_o_reg[2]/D (DFFS_X1)     0.0092     1.9502 r
-  data arrival time                                                1.9502
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/af_thresh1_o_reg[2]/CK (DFFS_X1)               3.9000 r
-  library setup time                                   -0.0281     3.8719
-  data required time                                               3.8719
-  ------------------------------------------------------------------------------
-  data required time                                               3.8719
-  data arrival time                                               -1.9502
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9217
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/af_thresh1_o_reg[3]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2930/ZN (OAI221_X1)                                  0.0459     1.5820 f
-  U2931/ZN (NOR3_X1)                                    0.0845     1.6665 r
-  U2933/ZN (INV_X1)                                     0.0568     1.7233 f
-  U2934/ZN (NOR2_X1)                                    0.1357     1.8590 r
-  U2944/ZN (AOI22_X1)                                   0.0454     1.9044 f
-  U2945/ZN (OAI21_X1)                                   0.0366     1.9410 r
-  u_core/u_arb_regs/af_thresh1_o_reg[3]/D (DFFS_X1)     0.0092     1.9502 r
-  data arrival time                                                1.9502
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/af_thresh1_o_reg[3]/CK (DFFS_X1)               3.9000 r
-  library setup time                                   -0.0281     3.8719
-  data required time                                               3.8719
-  ------------------------------------------------------------------------------
-  data required time                                               3.8719
-  data arrival time                                               -1.9502
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9217
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/irq_mask_r_reg[0]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2784/ZN (OAI221_X1)                                  0.0636     1.5997 f
-  U2970/ZN (NOR3_X2)                                    0.1524     1.7522 r
-  U2971/ZN (INV_X1)                                     0.0708     1.8229 f
-  U2972/ZN (AOI22_X1)                                   0.0752     1.8982 r
-  u_core/u_arb_regs/irq_mask_r_reg[0]/D (DFFR_X1)       0.0090     1.9072 r
-  data arrival time                                                1.9072
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/irq_mask_r_reg[0]/CK (DFFR_X1)                 3.9000 r
-  library setup time                                   -0.0326     3.8674
-  data required time                                               3.8674
-  ------------------------------------------------------------------------------
-  data required time                                               3.8674
-  data arrival time                                               -1.9072
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9602
-
-
-  Startpoint: s_axil_wvalid
-               (input port clocked by clk)
-  Endpoint: u_core/u_arb_regs/irq_mask_r_reg[1]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  s_axil_wvalid (in)                                    0.0028     1.0028 r
-  U2173/ZN (INV_X1)                                     0.0255     1.0283 f
-  U2452/ZN (NOR2_X2)                                    0.1550     1.1832 r
-  U2453/ZN (INV_X1)                                     0.1217     1.3049 f
-  U2498/ZN (NAND2_X1)                                   0.0744     1.3793 r
-  U2780/ZN (INV_X1)                                     0.0255     1.4048 f
-  U2781/ZN (NOR2_X1)                                    0.0454     1.4502 r
-  U2782/ZN (OAI221_X1)                                  0.0501     1.5003 f
-  U2783/ZN (INV_X1)                                     0.0358     1.5361 r
-  U2784/ZN (OAI221_X1)                                  0.0636     1.5997 f
-  U2970/ZN (NOR3_X2)                                    0.1524     1.7522 r
-  U2971/ZN (INV_X1)                                     0.0708     1.8229 f
-  U2973/ZN (AOI22_X1)                                   0.0752     1.8982 r
-  u_core/u_arb_regs/irq_mask_r_reg[1]/D (DFFR_X1)       0.0090     1.9072 r
-  data arrival time                                                1.9072
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_arb_regs/irq_mask_r_reg[1]/CK (DFFR_X1)                 3.9000 r
-  library setup time                                   -0.0326     3.8674
-  data required time                                               3.8674
-  ------------------------------------------------------------------------------
-  data required time                                               3.8674
-  data arrival time                                               -1.9072
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.9602
+  slack (MET)                                                      2.0344
 
 
 1

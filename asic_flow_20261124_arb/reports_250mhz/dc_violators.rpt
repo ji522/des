@@ -4,7 +4,7 @@ Report : constraint
         -all_violators
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:14:34 2026
+Date   : Mon Nov 30 13:50:57 2026
 ****************************************
 
 
@@ -13,12 +13,10 @@ Date   : Wed Nov 25 10:14:34 2026
                              Required        Actual
    Net                      Capacitance    Capacitance       Slack
    -----------------------------------------------------------------
-   n1160                       60.27          63.29          -3.02  (VIOLATED)
-   u_des/rst_sync_r           120.85         121.41          -0.56  (VIOLATED)
-   u_des/u_axis/u_des/n15388
+   u_des/u_axis/u_des/n15368
                               121.46         121.94          -0.48  (VIOLATED)
 
    -----------------------------------------------------------------
-   Total                      3                  -4.06  
+   Total                      1                  -0.48  
 
 1

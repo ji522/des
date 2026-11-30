@@ -128,7 +128,7 @@ module des_arb_cdc_top (
     // ------------------------------------------------------------------
     des_arb_soc_top u_core (
         .clk                 (clk),
-        .rst_n               (rst_n),
+        .rst_n               (rst_n),      // core 内部自己做同步释放（arbiter/regs 用 core 内 reset_sync；DES 自带）
 
         .s0_axis_tvalid      (c0_tvalid),
         .s0_axis_tready      (c0_tready),

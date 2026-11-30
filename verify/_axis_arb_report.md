@@ -1,8 +1,8 @@
 # 2 通道 AXI4-Stream 仲裁/交换器 + DES SoC 集成
 
-日期：2026-11-24  
+日期：2026-11-30  
 工具：VCS O-2018.09-SP2（CentOS7 VM）；DC/PT/Formality O-2018.06-SP1  
-结论：VCS 全量回归 **14/14 PASS**（原 10 组 + 新增 4 组：standalone / corner / DES 集成 / 多时钟 CDC）；单时钟、多时钟、低功耗三套 DC/PT/Formality 见 `asic_flow_20261124_arb/`、`asic_flow_20261125_arb_cdc/`、`asic_flow_20261125_lowpower/`
+结论：VCS 全量回归 **15/15 PASS**（原 10 组 + 新增 5 组：standalone / corner / DES 集成 / 多时钟 CDC / 计数器饱和）；单时钟、多时钟、低功耗三套 DC/PT/Formality 见 `asic_flow_20261124_arb/`、`asic_flow_20261125_arb_cdc/`、`asic_flow_20261125_lowpower/`
 
 ---
 
@@ -71,7 +71,9 @@ s1_axis ──> [sync_fifo 16 x 65] ──┘                                   
 
 ### 3.4 全量回归
 
-`verify/vcs/run_all_vcs.sh`：**PASS=14 FAIL=0**（新增 t11_arb、t12_arb_soc、t13_arb_corner、t14_arb_cdc）。
+`verify/vcs/run_all_vcs.sh`：**PASS=15 FAIL=0**（新增 t11_arb、t12_arb_soc、t13_arb_corner、t14_arb_cdc、t15_arb_sat）
+
+- `t15_arb_sat`：`CNT_W=4`，ch0/ch1 各 20 beats + 20 个单拍包，计数器饱和在 15 不回绕；PASS。
 
 ### 3.5 SVA（bind 到 `axis_arb2`，`verify/sv/axis_arb_check.sv`）
 
@@ -88,7 +90,7 @@ s1_axis ──> [sync_fifo 16 x 65] ──┘                                   
 
 三组用例（standalone / corner / 集成）均未出现 `[ARB A*]` 断言失败。
 
-### 3.6 DC / PT / Formality（2026-11-25 更新）
+### 3.6 DC / PT / Formality（2026-11-30 更新）
 
 详细报告：`asic_flow_20261124_arb/前端流程报告_20261124.md`
 
@@ -99,57 +101,57 @@ s1_axis ──> [sync_fifo 16 x 65] ──┘                                   
 
 | 项目 | 100MHz（10ns） | 250MHz（4ns） |
 |---|---|---|
-| Cells / DFF | 26,591 / 4,663 | 26,456 / 4,663 |
-| Total area | 45,907.88 µm² | 45,869.31 µm² |
+| Cells / DFF | 26,875 / 4,663 | 26,672 / 4,663 |
+| Total area | 46,147.81 µm² | 46,094.34 µm² |
 | PT clk setup 违例 | 0 | **0** |
-| PT reg2reg 最差 slack | +7.4383 ns | +1.7302 ns（MET） |
+| PT reg2reg 最差 slack | +7.6581 ns | +1.6463 ns（MET） |
 | PT clk hold 违例 | 0 | 0 |
-| PT async removal | 244 条（同沿悲观） | 186 条（同沿悲观） |
+| PT async removal | 203 条（同沿悲观） | 338 条（同沿悲观） |
 | Formality | 4,773/4,773 | 4,773/4,773 |
 
-- 两个 16×65 FIFO 各 7,777.84 µm²，合计 **15,556 µm² / 33.9%**：Nangate45 无 SRAM 宏，小 FIFO 只能堆触发器。
+- 两个 16×65 同步 FIFO 各 7,774.65 / 7,775.98 µm²，合计 **15,550.63 µm² / 33.7%**；多时钟版 4 个 FIFO 合计 32,202 µm² / 51.3%：Nangate45 无 SRAM 宏，小 FIFO 只能堆触发器。
 - 250MHz 最差 reg2reg 是 `u_arb/u_fifo1/count_r_reg[0] → ch1_blocked_o_reg[31]`，不是 DES 数据通路。
 - 100MHz / 250MHz 都是干净的单角 setup/hold 结果；仍不是签核：typical 单角、理想时钟、WLM、pre-CTS、无 DFT/P&R。
 - 若统一按 2.0ns IO 预算，250MHz 还剩 2 条 `awaddr[8]→awready` / `araddr[8]→arready` 组合路径（约 −0.25/−0.19ns）；分层预算已明确写出，不藏。
 
-### 3.7 多时钟版本（`des_arb_cdc_top`，2026-11-25）
+### 3.7 多时钟版本（`des_arb_cdc_top`，2026-11-30）
 
 详细报告：`asic_flow_20261125_arb_cdc/多时钟前端流程报告_20261125.md`
 
 - 两路输入分别在 `wclk0=100MHz`、`wclk1=142.8MHz`，经 65 位 `async_axis_fifo`（`{tlast,tdata}` 同字过域、show-ahead 同拍 refill）进 `clk=250MHz` 的仲裁 + DES。
 - `set_clock_groups -asynchronous`；每域独立 `reset_sync`；控制面仍是单 AXIL（`0x000`/`0x100`）。
-- VCS `t14_arb_cdc`：8 beats / 2 packets、TLAST 对齐，**全量 14/14 PASS**；功能覆盖 58.89%（单包路径，不做 100% 声明）。
-- DC/PT/Formality：**34,988 cells / 6,959 DFF / 62,580.22 µm²**；`clk` / `wclk0` / `wclk1` 三域 **setup 0 违例、hold 0 违例**；最差 reg2reg **+1.5054 ns @250MHz**；271 条 async removal（同沿悲观）；Formality **7,073/7,073**。
-- 面积：两个异步 FIFO 各 8,337 µm²（13.3%×2），两个同步 FIFO 各 7,771 µm²（12.4%×2），DES 24,196 µm²（38.7%）；**4 个 65×16 FIFO 合计 51.5%**。
-- 对比单时钟版：45,908 µm² / 4,663 DFF → 62,580 µm² / 6,959 DFF，面积 +36%、DFF +49%，主要来自两个异步 FIFO（各 1,040 FF）与复位/同步逻辑。
+- VCS `t14_arb_cdc`：8 beats / 2 packets、TLAST 对齐，**全量 15/15 PASS**；功能覆盖 58.89%（单包路径，不做 100% 声明）。
+- DC/PT/Formality：**35,200 cells / 6,959 DFF / 62,818.83 µm²**；`clk` / `wclk0` / `wclk1` 三域 **setup 0、reg2reg hold 0**；最差 reg2reg **+1.7213 ns @250MHz**；650 条 async removal（同沿悲观）；Formality **7,073/7,073**。
+- 面积：两个异步 FIFO 各 8,337 µm²（13.3%×2），两个同步 FIFO 各 7,764.27 / 7,764.81 µm²（12.4%×2），DES 24,196 µm²（38.7%）；**4 个 65×16 FIFO 合计 51.3%**。
+- 对比单时钟版：46,148 µm² / 4,663 DFF → 62,818.83 µm² / 6,959 DFF，面积 +36.1%、DFF +49.2%，主要来自两个异步 FIFO（各 1,040 FF）与复位/同步逻辑。
 
-### 3.8 低功耗（SAIF + DC 时钟门控，2026-11-26）
+### 3.8 低功耗（SAIF + DC 时钟门控，2026-11-30）
 
 详细报告：`asic_flow_20261125_lowpower/低功耗对比报告_20261125.md`
 
 - 长流量 **256 beats / 64 packets** → VCD → `vcd2saif` → DC `read_saif`；baseline 与 `compile_ultra -gate_clock`（144 个 ICG）用同一份 SAIF 对比。
-- 动态功耗 **10.9865 mW → 3.2007 mW（−70.87%）**；leakage 1.2519 → 1.0222 mW；总功耗 12.2384 → 4.2229 mW（−65.50%）。
-- 面积 **62,580.22 → 52,261.55 µm²（−16.5%）**；DFF 6,959 → 7,114（ICG 锁存/测试逻辑）；cells 34,988 → 24,393。
-- gated 网表：三个时钟域 setup/hold 均 0（`clock_gating_default` 组也 0）；async_default 146 条 removal（同沿悲观）；reg2reg 最差 **+1.7046 ns @250MHz**；Formality **7,079/7,079**。
+- 动态功耗 **10.9927 mW → 3.4090 mW（−68.99%）**；leakage 1.2578 → 1.0282 mW；总功耗 12.2505 → 4.4372 mW（−63.78%）。
+- 面积 **62,818.83 → 52,452.81 µm²（−16.5%）**；DFF 6,959 → 7,114（ICG 锁存/测试逻辑）；cells 35,200 → 24,566。
+- gated 网表：三个时钟域 setup/reg2reg hold 均 0（`clock_gating_default` 组也 0）；async_default 221 条 removal（同沿悲观）；reg2reg 最差 **+1.8757 ns @250MHz**；Formality **7,079/7,079**。
 - 面积下降来自 ICG 替换寄存器前的写使能 mux，不是丢逻辑；Formality 等价性已证明。
-- 突发 8-beat 窗口的 92.4% 是空闲占主导的上界，不作为主数字；主数字用稳态 256 beat 的 −70.9%。
+- 旧版 8-beat 短窗口数据未随 B 版本重跑，不再引用；主数字统一用稳态 256 beat 的 −69.0%。
 - 边界：SAIF 来自 RTL、Nangate45 typical 单角、理想时钟、pre-CTS；功耗是相对趋势，不是签核。
 
 ---
 
 ## 4. 边界（面试要主动说）
 
-- 两个输入与输出同属 `clk` 域；不含异步 FIFO。需要跨时钟时，在每个输入前各接一个 `cdc/async_fifo.v`。
+- 单时钟版 `des_arb_soc_top` 的两个输入与输出同属 `clk` 域；多时钟版 `des_arb_cdc_top` 每个输入前各接一个 `cdc/async_axis_fifo.v`。
 - 单 AXI4-Lite 从端口，内部 `axil_2to1_demux` 按 `addr[8]` 译码（`0x000`=DES，`0x100`=仲裁器）；单 outstanding，W 等 AW 先到，AR 握手锁存选择。
 - 仲裁是**包级**，不是 beat 级；beats 交错会破坏 DES 块边界。
 - `almost_full` 是 advisory 预判，不接去门控 `s_axis_tready` 代替 `full`；正确性仍由 `full` 保证。
-- 未做形式验证；断言/覆盖率可后续补（SVA：满不写、空不读、TLAST 位置、包内通道不变）。
+- Formality 等价性已做（单时钟 4,773 点 / 多时钟 7,073 点 / gated 7,079 点）；SVA/covergroup 已补；未做形式化工具（Jasper/VC Formal）和门级 SDF 后仿。
 
 ---
 
 ## 5. 面试 60 秒口径
 
-> “这是一个 2 通道 AXI4-Stream 仲裁器：每通道 16 深 FIFO，存 `{tlast, tdata}`；包级 round-robin，一旦开始一个包就锁到 TLAST，避免两路数据交错；输出反压时 FIFO 攒数，满了向上游反压，不丢数。控制面是单 AXI4-Lite 端口，内部 `0x000`/`0x100` 地址译码，有 almost_full 阈值、每通道 beats/packets/stall/blocked 计数器和中断。验证在 VCS 上跑：standalone 24 beats/6 packets 零错，corner 58 beats/10 packets、功能覆盖 100%，集成到 DES 后 8 beats/2 packets、TLAST 对齐，全量回归 14/14。综合用 Nangate45：单时钟版 100MHz 45,908 µm² / 4,663 DFF、reg2reg +7.44ns、setup/hold 0 违例；250MHz reg2reg +1.73ns、setup/hold 0 违例；Formality 4,773/4,773；两个 16×65 FIFO 占 34%。多时钟版把两路输入放到 100/142.8MHz 写域、250MHz 核心，62,580 µm² / 6,959 DFF，三域 setup/hold 0 违例，Formality 7,073/7,073，四个 65×16 FIFO 占 51.5%。边界：typical 单角、理想时钟、pre-CTS、控制面 IO 1.0ns 与数据面 2.0ns 分层预算，不是签核。”
+> “这是一个 2 通道 AXI4-Stream 仲裁器：每通道 16 深 FIFO，存 `{tlast, tdata}`；包级 round-robin，一旦开始一个包就锁到 TLAST，避免两路数据交错；输出反压时 FIFO 攒数，满了向上游反压，不丢数。控制面是单 AXI4-Lite 端口，内部 `0x000`/`0x100` 地址译码，有 almost_full 阈值、每通道 beats/packets/stall/blocked 计数器和中断。验证在 VCS 上跑：standalone 24 beats/6 packets 零错，corner 58 beats/10 packets、功能覆盖 100%，集成到 DES 后 8 beats/2 packets、TLAST 对齐，全量回归 15/15。综合用 Nangate45：单时钟版 100MHz 46,148 µm² / 4,663 DFF、reg2reg +7.66ns、setup/reg2reg hold 0 违例；250MHz reg2reg +1.65ns、setup/reg2reg hold 0 违例；Formality 4,773/4,773；两个 16×65 FIFO 占 34%。多时钟版把两路输入放到 100/142.8MHz 写域、250MHz 核心，62,818.83 µm² / 6,959 DFF，三域 setup/reg2reg hold 0 违例，Formality 7,073/7,073，四个 65×16 FIFO 占 51.3%。边界：typical 单角、理想时钟、pre-CTS、控制面 IO 1.0ns 与数据面 2.0ns 分层预算，不是签核。”
 
 ---
 
@@ -166,6 +168,7 @@ s1_axis ──> [sync_fifo 16 x 65] ──┘                                   
 - `verify/tb_axis_arb2.v` — standalone 自检
 - `verify/tb_axis_arb_corner.v` — corner 用例（fixed / FIFO full / 单拍包）
 - `verify/tb_des_arb_soc.v` — DES 集成自检（单时钟）
+- `verify/tb_axis_arb_sat.v` — CNT_W=4 计数器饱和边界
 - `verify/tb_des_arb_cdc_soc.v` — 多时钟 2 通道 + DES 自检
 - `verify/vcs/run_axis_arb_vcs.sh` — 单时钟 3 组 VCS 回归
 - `verify/vcs/run_arb_cdc_vcs.sh` — 多时钟 CDC 1 组 VCS 回归

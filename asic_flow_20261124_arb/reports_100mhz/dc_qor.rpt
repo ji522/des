@@ -3,15 +3,15 @@
 Report : qor
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:11:41 2026
+Date   : Mon Nov 30 13:48:32 2026
 ****************************************
 
 
   Timing Path Group 'clk'
   -----------------------------------
-  Levels of Logic:              44.00
-  Critical Path Length:          2.33
-  Critical Path Slack:           5.54
+  Levels of Logic:              30.00
+  Critical Path Length:          1.91
+  Critical Path Slack:           5.96
   Critical Path Clk Period:     10.00
   Total Negative Slack:          0.00
   No. of Violating Paths:        0.00
@@ -25,12 +25,12 @@ Date   : Wed Nov 25 10:11:41 2026
   -----------------------------------
   Hierarchical Cell Count:          3
   Hierarchical Port Count:        511
-  Leaf Cell Count:              26586
-  Buf/Inv Cell Count:            4743
-  Buf Cell Count:                 203
-  Inv Cell Count:                4540
+  Leaf Cell Count:              26870
+  Buf/Inv Cell Count:            4826
+  Buf Cell Count:                 229
+  Inv Cell Count:                4597
   CT Buf/Inv Cell Count:            0
-  Combinational Cell Count:     21925
+  Combinational Cell Count:     22209
   Sequential Cell Count:         4661
   Macro Count:                      0
   -----------------------------------
@@ -38,21 +38,21 @@ Date   : Wed Nov 25 10:11:41 2026
 
   Area
   -----------------------------------
-  Combinational Area:    23434.600251
+  Combinational Area:    23674.532259
   Noncombinational Area: 22473.275823
-  Buf/Inv Area:           2581.530020
-  Total Buffer Area:           164.92
-  Total Inverter Area:        2416.61
+  Buf/Inv Area:           2633.932019
+  Total Buffer Area:           186.47
+  Total Inverter Area:        2447.47
   Macro/Black Box Area:      0.000000
   Net Area:                  0.000000
   -----------------------------------
-  Cell Area:             45907.876073
-  Design Area:           45907.876073
+  Cell Area:             46147.808082
+  Design Area:           46147.808082
 
 
   Design Rules
   -----------------------------------
-  Total Number of Nets:         28434
+  Total Number of Nets:         28863
   Nets With Violations:             0
   Max Trans Violations:             0
   Max Cap Violations:               0
@@ -63,12 +63,12 @@ Date   : Wed Nov 25 10:11:41 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                    8.17
-  Logic Optimization:                  3.57
-  Mapping Optimization:               23.82
+  Resource Sharing:                    6.37
+  Logic Optimization:                  2.89
+  Mapping Optimization:               18.20
   -----------------------------------------
-  Overall Compile Time:               83.87
-  Overall Compile Wall Clock Time:    90.09
+  Overall Compile Time:               66.35
+  Overall Compile Wall Clock Time:    73.71
 
   --------------------------------------------------------------------
 

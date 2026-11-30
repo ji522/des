@@ -8,7 +8,7 @@ Report : power
         -analysis_effort high
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:36:28 2026
+Date   : Mon Nov 30 14:02:21 2026
 ****************************************
 
 
@@ -34,12 +34,12 @@ Power-specific unit information :
     Leakage Power Units = 1nW
 
 
-  Cell Internal Power  =   2.0854 mW   (65%)
-  Net Switching Power  =   1.1152 mW   (35%)
+  Cell Internal Power  =   2.2544 mW   (66%)
+  Net Switching Power  =   1.1546 mW   (34%)
                          ---------
-Total Dynamic Power    =   3.2007 mW  (100%)
+Total Dynamic Power    =   3.4090 mW  (100%)
 
-Cell Leakage Power     =   1.0222 mW
+Cell Leakage Power     =   1.0282 mW
 
 
                  Internal         Switching           Leakage            Total
@@ -48,10 +48,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network    237.2490          281.3656        8.7291e+03          527.3436  (  12.49%)
-register       1.2844e+03          104.8902        5.6399e+05        1.9533e+03  (  46.25%)
+clock_network    244.3180          332.3484        8.7115e+03          585.3779  (  13.19%)
+register       1.4547e+03          104.1761        5.6442e+05        2.1233e+03  (  47.85%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational    563.7819          728.9905        4.4947e+05        1.7422e+03  (  41.26%)
+combinational    555.4193          718.1207        4.5505e+05        1.7286e+03  (  38.96%)
 --------------------------------------------------------------------------------------------------
-Total          2.0854e+03 uW     1.1152e+03 uW     1.0222e+06 nW     4.2229e+03 uW
+Total          2.2544e+03 uW     1.1546e+03 uW     1.0282e+06 nW     4.4372e+03 uW
 1

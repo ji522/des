@@ -7,7 +7,7 @@ Report : timing
 	-sort_by slack
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 17:46:02 2026
+Date   : Mon Nov 30 13:55:17 2026
 ****************************************
 
 
@@ -23,15 +23,15 @@ Date   : Wed Nov 25 17:46:02 2026
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
   u_core/u_des/u_axis/last_rd_ptr_reg[4]/CK (DFFR_X1)   0.0000     0.0000 r
-  u_core/u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)    0.1118     0.1118 f
-  U2699/ZN (NOR2_X1)                                    0.1258     0.2376 r
-  U2700/ZN (AOI22_X1)                                   0.0554     0.2930 f
-  U2701/ZN (OAI211_X1)                                  0.0465     0.3395 r
-  U2707/ZN (OAI221_X1)                                  0.0470     0.3865 f
-  U2715/ZN (OAI221_X1)                                  0.0630     0.4495 r
-  U2729/ZN (AND3_X1)                                    0.0523     0.5018 r
-  m_axis_tlast (out)                                    0.0021     0.5039 r
-  data arrival time                                                0.5039
+  u_core/u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)    0.1116     0.1116 f
+  U2445/ZN (NOR2_X1)                                    0.1139     0.2255 r
+  U2446/ZN (AOI22_X1)                                   0.0530     0.2785 f
+  U2447/ZN (OAI211_X1)                                  0.0457     0.3242 r
+  U2453/ZN (OAI221_X1)                                  0.0470     0.3713 f
+  U2462/ZN (OAI221_X1)                                  0.0629     0.4342 r
+  U2476/ZN (AND3_X1)                                    0.0523     0.4865 r
+  m_axis_tlast (out)                                    0.0021     0.4886 r
+  data arrival time                                                0.4886
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -41,9 +41,9 @@ Date   : Wed Nov 25 17:46:02 2026
   data required time                                               1.9000
   ------------------------------------------------------------------------------
   data required time                                               1.9000
-  data arrival time                                               -0.5039
+  data arrival time                                               -0.4886
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.3961
+  slack (MET)                                                      1.4114
 
 
   Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/valid_o_reg

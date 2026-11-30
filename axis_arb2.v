@@ -160,6 +160,7 @@ module axis_arb2 #(
 
     reg sel_ch;
     always @(*) begin
+        sel_ch = 1'b0;
         if (lock)
             sel_ch = cur_ch;
         else if (arb_mode)
@@ -238,31 +239,31 @@ module axis_arb2 #(
             ch1_stall_o       <= 0; ch1_blocked_o     <= 0;
         end else begin
             if (wr0) begin
-                ch0_beats_in_o <= ch0_beats_in_o + 1'b1;
-                if (s0_axis_tlast) ch0_packets_in_o <= ch0_packets_in_o + 1'b1;
+                if (!(&ch0_beats_in_o))   ch0_beats_in_o <= ch0_beats_in_o + 1'b1;
+                if (s0_axis_tlast && !(&ch0_packets_in_o)) ch0_packets_in_o <= ch0_packets_in_o + 1'b1;
             end
-            if (s0_axis_tvalid && !s0_axis_tready)
+            if (s0_axis_tvalid && !s0_axis_tready && !(&ch0_blocked_o))
                 ch0_blocked_o <= ch0_blocked_o + 1'b1;
 
             if (pop && !sel_ch) begin
-                ch0_beats_out_o <= ch0_beats_out_o + 1'b1;
-                if (m_axis_tlast) ch0_packets_out_o <= ch0_packets_out_o + 1'b1;
+                if (!(&ch0_beats_out_o))  ch0_beats_out_o <= ch0_beats_out_o + 1'b1;
+                if (m_axis_tlast && !(&ch0_packets_out_o)) ch0_packets_out_o <= ch0_packets_out_o + 1'b1;
             end
-            if (m_axis_tvalid && !m_axis_tready && !sel_ch)
+            if (m_axis_tvalid && !m_axis_tready && !sel_ch && !(&ch0_stall_o))
                 ch0_stall_o <= ch0_stall_o + 1'b1;
 
             if (wr1) begin
-                ch1_beats_in_o <= ch1_beats_in_o + 1'b1;
-                if (s1_axis_tlast) ch1_packets_in_o <= ch1_packets_in_o + 1'b1;
+                if (!(&ch1_beats_in_o))   ch1_beats_in_o <= ch1_beats_in_o + 1'b1;
+                if (s1_axis_tlast && !(&ch1_packets_in_o)) ch1_packets_in_o <= ch1_packets_in_o + 1'b1;
             end
-            if (s1_axis_tvalid && !s1_axis_tready)
+            if (s1_axis_tvalid && !s1_axis_tready && !(&ch1_blocked_o))
                 ch1_blocked_o <= ch1_blocked_o + 1'b1;
 
             if (pop && sel_ch) begin
-                ch1_beats_out_o <= ch1_beats_out_o + 1'b1;
-                if (m_axis_tlast) ch1_packets_out_o <= ch1_packets_out_o + 1'b1;
+                if (!(&ch1_beats_out_o))  ch1_beats_out_o <= ch1_beats_out_o + 1'b1;
+                if (m_axis_tlast && !(&ch1_packets_out_o)) ch1_packets_out_o <= ch1_packets_out_o + 1'b1;
             end
-            if (m_axis_tvalid && !m_axis_tready && sel_ch)
+            if (m_axis_tvalid && !m_axis_tready && sel_ch && !(&ch1_stall_o))
                 ch1_stall_o <= ch1_stall_o + 1'b1;
         end
     end

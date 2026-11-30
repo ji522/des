@@ -100,6 +100,14 @@ module des_arb_soc_top (
     wire [31:0] ch1_stall, ch1_blocked;
 
     // ------------------------------------------------------------------
+    // core 内复位同步释放：
+    //   - axis_arb2 / axis_arb_regs / axil_2to1_demux 吃 rst_n_sync；
+    //   - des_soc_top 仍吃原始 rst_n（它内部自带 reset_sync，避免 double sync）。
+    // ------------------------------------------------------------------
+    wire rst_n_sync;
+    reset_sync u_rst_sync_core (.clk(clk), .arst_n(rst_n), .srst_n(rst_n_sync));
+
+    // ------------------------------------------------------------------
     // 单 AXIL 端口 -> DES(0x000-0x0FF) / arbiter(0x100-0x1FF)
     // ------------------------------------------------------------------
     wire        d_axil_awvalid, d_axil_awready;
@@ -130,7 +138,7 @@ module des_arb_soc_top (
 
     axil_2to1_demux u_axil_demux (
         .clk            (clk),
-        .rst_n          (rst_n),
+        .rst_n          (rst_n_sync),
 
         .s_axil_awvalid (s_axil_awvalid),
         .s_axil_awready (s_axil_awready),
@@ -197,7 +205,7 @@ module des_arb_soc_top (
         .FIFO_AW(4)
     ) u_arb (
         .clk                  (clk),
-        .rst_n                (rst_n),
+        .rst_n                (rst_n_sync),
 
         .s0_axis_tvalid       (s0_axis_tvalid),
         .s0_axis_tready       (s0_axis_tready),
@@ -256,7 +264,7 @@ module des_arb_soc_top (
     // ------------------------------------------------------------------
     axis_arb_regs #(.FIFO_AW(4)) u_arb_regs (
         .clk                    (clk),
-        .rst_n                  (rst_n),
+        .rst_n                  (rst_n_sync),
 
         .s_axil_awvalid         (a_axil_awvalid),
         .s_axil_awready         (a_axil_awready),

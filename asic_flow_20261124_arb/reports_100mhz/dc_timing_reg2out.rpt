@@ -6,7 +6,7 @@ Report : timing
         -max_paths 10
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:11:42 2026
+Date   : Mon Nov 30 13:48:32 2026
 ****************************************
 
  # A fanout number of 1000 was used for high fanout net computations.
@@ -14,7 +14,7 @@ Date   : Wed Nov 25 10:11:42 2026
 Operating Conditions: typical   Library: NangateOpenCellLibrary
 Wire Load Model Mode: top
 
-  Startpoint: u_des/u_axis/last_rd_ptr_reg[3]
+  Startpoint: u_des/u_axis/last_rd_ptr_reg[4]
               (rising edge-triggered flip-flop clocked by clk)
   Endpoint: m_axis_tlast
             (output port clocked by clk)
@@ -29,16 +29,16 @@ Wire Load Model Mode: top
   --------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_des/u_axis/last_rd_ptr_reg[3]/CK (DFFR_X1)          0.0000 #   0.0000 r
-  u_des/u_axis/last_rd_ptr_reg[3]/Q (DFFR_X1)           0.1081     0.1081 f
-  U2322/ZN (NOR2_X1)                                    0.1258     0.2339 r
-  U2323/ZN (INV_X1)                                     0.0312     0.2652 f
-  U2327/ZN (OAI211_X1)                                  0.0607     0.3259 r
-  U2333/ZN (OAI221_X1)                                  0.0470     0.3729 f
-  U2340/ZN (OAI221_X1)                                  0.0632     0.4361 r
-  U2355/ZN (AND3_X1)                                    0.0523     0.4885 r
-  m_axis_tlast (out)                                    0.0021     0.4905 r
-  data arrival time                                                0.4905
+  u_des/u_axis/last_rd_ptr_reg[4]/CK (DFFR_X1)          0.0000 #   0.0000 r
+  u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)           0.1116     0.1116 f
+  U2419/ZN (NOR2_X1)                                    0.1259     0.2375 r
+  U2420/ZN (AOI22_X1)                                   0.0554     0.2929 f
+  U2421/ZN (OAI211_X1)                                  0.0465     0.3394 r
+  U2427/ZN (OAI221_X1)                                  0.0470     0.3864 f
+  U2436/ZN (OAI221_X1)                                  0.0628     0.4492 r
+  U2451/ZN (AND3_X1)                                    0.0523     0.5016 r
+  m_axis_tlast (out)                                    0.0021     0.5036 r
+  data arrival time                                                0.5036
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
@@ -47,9 +47,9 @@ Wire Load Model Mode: top
   data required time                                               7.9000
   --------------------------------------------------------------------------
   data required time                                               7.9000
-  data arrival time                                               -0.4905
+  data arrival time                                               -0.5036
   --------------------------------------------------------------------------
-  slack (MET)                                                      7.4095
+  slack (MET)                                                      7.3964
 
 
   Startpoint: u_arb/u_fifo0/count_r_reg[0]
@@ -68,15 +68,15 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_arb/u_fifo0/count_r_reg[0]/CK (DFFR_X1)             0.0000 #   0.0000 r
   u_arb/u_fifo0/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
-  u_arb/u_fifo0/U18/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo0/U4/ZN (NOR2_X1)                         0.0810     0.2375 r
+  u_arb/u_fifo0/U17/ZN (NAND4_X1)                       0.0581     0.1566 f
+  u_arb/u_fifo0/U3/ZN (NOR2_X1)                         0.0810     0.2375 r
   u_arb/u_fifo0/empty (sync_fifo_DATA_W65_ADDR_W4_1)    0.0000     0.2375 r
-  U2466/ZN (NOR2_X1)                                    0.0268     0.2644 f
-  U2467/Z (MUX2_X1)                                     0.0826     0.3469 f
-  U2468/ZN (OAI21_X1)                                   0.0852     0.4322 r
-  U4144/ZN (NAND4_X1)                                   0.0540     0.4862 f
-  arb_busy_o (out)                                      0.0026     0.4888 f
-  data arrival time                                                0.4888
+  U2493/ZN (NOR2_X1)                                    0.0268     0.2644 f
+  U2494/Z (MUX2_X1)                                     0.0796     0.3440 f
+  U2495/ZN (OAI21_X1)                                   0.0842     0.4281 r
+  U4529/ZN (NAND4_X1)                                   0.0540     0.4821 f
+  arb_busy_o (out)                                      0.0026     0.4847 f
+  data arrival time                                                0.4847
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
@@ -85,9 +85,9 @@ Wire Load Model Mode: top
   data required time                                               7.9000
   --------------------------------------------------------------------------
   data required time                                               7.9000
-  data arrival time                                               -0.4888
+  data arrival time                                               -0.4847
   --------------------------------------------------------------------------
-  slack (MET)                                                      7.4112
+  slack (MET)                                                      7.4153
 
 
   Startpoint: u_arb/u_fifo0/count_r_reg[0]
@@ -107,10 +107,10 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_arb/u_fifo0/count_r_reg[0]/CK (DFFR_X1)             0.0000 #   0.0000 r
   u_arb/u_fifo0/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
-  u_arb/u_fifo0/U18/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo0/U19/ZN (NOR2_X1)                        0.0787     0.2353 r
+  u_arb/u_fifo0/U17/ZN (NAND4_X1)                       0.0581     0.1566 f
+  u_arb/u_fifo0/U4/ZN (NOR2_X1)                         0.0787     0.2353 r
   u_arb/u_fifo0/full (sync_fifo_DATA_W65_ADDR_W4_1)     0.0000     0.2353 r
-  U2143/ZN (NOR2_X1)                                    0.0358     0.2712 f
+  U2281/ZN (NOR2_X1)                                    0.0358     0.2712 f
   s0_axis_tready (out)                                  0.0031     0.2743 f
   data arrival time                                                0.2743
 
@@ -144,9 +144,9 @@ Wire Load Model Mode: top
   u_arb/u_fifo1/count_r_reg[0]/CK (DFFR_X1)             0.0000 #   0.0000 r
   u_arb/u_fifo1/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
   u_arb/u_fifo1/U19/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo1/U4/ZN (NOR2_X1)                         0.0787     0.2353 r
+  u_arb/u_fifo1/U3/ZN (NOR2_X1)                         0.0787     0.2353 r
   u_arb/u_fifo1/full (sync_fifo_DATA_W65_ADDR_W4_0)     0.0000     0.2353 r
-  U2164/ZN (NOR2_X1)                                    0.0358     0.2712 f
+  U2318/ZN (NOR2_X1)                                    0.0358     0.2712 f
   s1_axis_tready (out)                                  0.0031     0.2743 f
   data arrival time                                                0.2743
 
@@ -162,7 +162,7 @@ Wire Load Model Mode: top
   slack (MET)                                                      7.6257
 
 
-  Startpoint: u_arb_regs/irq_status_r_reg[2]
+  Startpoint: u_arb_regs/irq_status_r_reg[4]
               (rising edge-triggered flip-flop clocked by clk)
   Endpoint: irq_o (output port clocked by clk)
   Path Group: clk
@@ -176,10 +176,10 @@ Wire Load Model Mode: top
   --------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_arb_regs/irq_status_r_reg[2]/CK (DFFR_X1)           0.0000 #   0.0000 r
-  u_arb_regs/irq_status_r_reg[2]/Q (DFFR_X1)            0.1052     0.1052 f
-  U2663/ZN (AOI22_X1)                                   0.0575     0.1627 r
-  U2665/ZN (NAND3_X1)                                   0.0312     0.1939 f
+  u_arb_regs/irq_status_r_reg[4]/CK (DFFR_X1)           0.0000 #   0.0000 r
+  u_arb_regs/irq_status_r_reg[4]/Q (DFFR_X1)            0.1052     0.1052 f
+  U2588/ZN (AOI22_X1)                                   0.0575     0.1627 r
+  U2590/ZN (NAND3_X1)                                   0.0312     0.1938 f
   irq_o (out)                                           0.0021     0.1959 f
   data arrival time                                                0.1959
 
@@ -248,10 +248,10 @@ Wire Load Model Mode: top
   u_des/u_axis/u_des/u_key_ram_gen/keys_ready_o_reg/CK (DFFR_X1)
                                                         0.0000 #   0.0000 r
   u_des/u_axis/u_des/u_key_ram_gen/keys_ready_o_reg/Q (DFFR_X1)
-                                                        0.1194     0.1194 r
-  u_des/u_axis/u_des/ready_key_o (des_pipeline_fb)      0.0000     0.1194 r
-  ready_key_o (out)                                     0.0031     0.1225 r
-  data arrival time                                                0.1225
+                                                        0.1197     0.1197 r
+  u_des/u_axis/u_des/ready_key_o (des_pipeline_fb)      0.0000     0.1197 r
+  ready_key_o (out)                                     0.0031     0.1228 r
+  data arrival time                                                0.1228
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
@@ -260,9 +260,9 @@ Wire Load Model Mode: top
   data required time                                               7.9000
   --------------------------------------------------------------------------
   data required time                                               7.9000
-  data arrival time                                               -0.1225
+  data arrival time                                               -0.1228
   --------------------------------------------------------------------------
-  slack (MET)                                                      7.7775
+  slack (MET)                                                      7.7772
 
 
   Startpoint: u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[24]

@@ -13,7 +13,7 @@ module key_ram_gen(
     localparam CALC  = 2'd1;
     localparam READY = 2'd2;
 
-    reg [1:0] state, next_state;
+    reg [1:0] state;
     reg [3:0] round_cnt;               
 
     (* rom_style = "distributed" *)

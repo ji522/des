@@ -3,7 +3,7 @@
 Report : area
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:36:25 2026
+Date   : Mon Nov 30 14:02:17 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -12,21 +12,21 @@ Library(s) Used:
     NangateOpenCellLibrary (File: /home/ICer/work/des_arb_cdc_lp_20261125/pdk/nangate45/NangateOpenCellLibrary_typical.db)
 
 Number of ports:                         1447
-Number of nets:                         25763
-Number of cells:                        24393
-Number of combinational cells:          17132
+Number of nets:                         26008
+Number of cells:                        24566
+Number of combinational cells:          17305
 Number of sequential cells:              7114
 Number of macros/black boxes:               0
-Number of buf/inv:                       2452
-Number of references:                     110
+Number of buf/inv:                       2662
+Number of references:                     107
 
-Combinational area:              18729.858115
-Buf/Inv area:                     1379.742006
+Combinational area:              18921.112125
+Buf/Inv area:                     1495.984006
 Noncombinational area:           33531.693477
 Macro/Black Box area:                0.000000
 Net Interconnect area:      undefined  (Wire load has zero net area)
 
-Total cell area:                 52261.551592
+Total cell area:                 52452.805602
 Total area:                 undefined
 
 Hierarchical area distribution
@@ -37,7 +37,7 @@ Hierarchical area distribution
 Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
                                   Total       Total    national    national    boxes   Design
 --------------------------------  ----------  -------  ----------  ----------  ------  ------------------------------------------------------
-des_arb_cdc_top                   52261.5516    100.0   4257.3301  14072.1977  0.0000  des_arb_cdc_top
+des_arb_cdc_top                   52452.8056    100.0   4448.3181  14072.1977  0.0000  des_arb_cdc_top
 u_af0/u_fifo/clk_gate_mem_reg[0]      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_async_fifo_DATA_W65_ADDR_W4_0_33
 u_af0/u_fifo/clk_gate_mem_reg[10]     3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_async_fifo_DATA_W65_ADDR_W4_0_23
 u_af0/u_fifo/clk_gate_mem_reg[11]     3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_async_fifo_DATA_W65_ADDR_W4_0_22
@@ -75,30 +75,30 @@ u_af1/u_fifo/clk_gate_mem_reg[9]      3.9900      0.0      0.0000      3.9900  0
 u_af1/u_fifo/clk_gate_rdata_r_reg     3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_async_fifo_DATA_W65_ADDR_W4_0_1
 u_af1/u_fifo/clk_gate_wbin_reg        3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_async_fifo_DATA_W65_ADDR_W4_0_0_2
 u_core/u_arb/clk_gate_ch0_beats_in_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_0
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_8
 u_core/u_arb/clk_gate_ch0_beats_out_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_6
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_10
 u_core/u_arb/clk_gate_ch0_blocked_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_4
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_7
 u_core/u_arb/clk_gate_ch0_packets_in_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_1
 u_core/u_arb/clk_gate_ch0_packets_out_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_8
-u_core/u_arb/clk_gate_ch0_stall_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_5
-u_core/u_arb/clk_gate_ch1_beats_in_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_10
-u_core/u_arb/clk_gate_ch1_beats_out_o_reg
-                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_7
-u_core/u_arb/clk_gate_ch1_blocked_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_11
-u_core/u_arb/clk_gate_ch1_packets_in_o_reg
+u_core/u_arb/clk_gate_ch0_stall_o_reg
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_0
+u_core/u_arb/clk_gate_ch1_beats_in_o_reg
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_6
+u_core/u_arb/clk_gate_ch1_beats_out_o_reg
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_4
+u_core/u_arb/clk_gate_ch1_blocked_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_9
+u_core/u_arb/clk_gate_ch1_packets_in_o_reg
+                                      3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_5
 u_core/u_arb/clk_gate_ch1_packets_out_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_3
 u_core/u_arb/clk_gate_ch1_stall_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_axis_arb2_DATA_W64_FIFO_AW4_2
-u_core/u_arb/u_fifo0               5901.4759     11.3   1057.6160   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_1
+u_core/u_arb/u_fifo0               5900.4119     11.2   1056.5520   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_1
 u_core/u_arb/u_fifo0/clk_gate_mem_reg[0]
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_sync_fifo_DATA_W65_ADDR_W4_0_18
 u_core/u_arb/u_fifo0/clk_gate_mem_reg[10]
@@ -135,7 +135,7 @@ u_core/u_arb/u_fifo0/clk_gate_rd_ptr_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_sync_fifo_DATA_W65_ADDR_W4_0_2
 u_core/u_arb/u_fifo0/clk_gate_wr_ptr_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_sync_fifo_DATA_W65_ADDR_W4_0_1
-u_core/u_arb/u_fifo1               5901.4759     11.3   1057.6160   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_0
+u_core/u_arb/u_fifo1               5899.6139     11.2   1055.7540   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_0
 u_core/u_arb/u_fifo1/clk_gate_mem_reg[0]
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_sync_fifo_DATA_W65_ADDR_W4_0_0
 u_core/u_arb/u_fifo1/clk_gate_mem_reg[10]
@@ -196,7 +196,7 @@ u_core/u_des/u_axis/clk_gate_last_rd_ptr_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_des_axis_wrap_LAST_FIFO_AW5_2
 u_core/u_des/u_axis/clk_gate_last_wr_ptr_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_des_axis_wrap_LAST_FIFO_AW5_0
-u_core/u_des/u_axis/u_des         21837.8021     41.8  12357.2960   9340.8561  0.0000  des_pipeline_fb
+u_core/u_des/u_axis/u_des         21840.9941     41.6  12360.4880   9340.8561  0.0000  des_pipeline_fb
 u_core/u_des/u_axis/u_des/pipe_stages[0].u_round/clk_gate_R_o_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_des_pipe_round_fb_0_15
 u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/clk_gate_R_o_reg
@@ -294,6 +294,6 @@ u_core/u_des/u_regs/clk_gate_rdata_r_reg
 u_core/u_des/u_regs/clk_gate_w_data_lat_reg
                                       3.9900      0.0      0.0000      3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_des_axil_regs_0
 --------------------------------  ----------  -------  ----------  ----------  ------  ------------------------------------------------------
-Total                                                  18729.8581  33531.6935  0.0000
+Total                                                  18921.1121  33531.6935  0.0000
 
 1

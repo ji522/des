@@ -9,7 +9,7 @@ Report : power
         -analysis_effort low
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:36:30 2026
+Date   : Mon Nov 30 14:02:22 2026
 ****************************************
 
 
@@ -39,11 +39,11 @@ Power-specific unit information :
                                        Switch   Int      Leak     Total
 Hierarchy                              Power    Power    Power    Power    %
 --------------------------------------------------------------------------------
-des_arb_cdc_top                        1.11e+03 2.06e+03 1.02e+06 4.19e+03 100.0
+des_arb_cdc_top                        1.15e+03 2.23e+03 1.02e+06 4.40e+03 100.0
   u_core/u_des/u_axis/u_des (des_pipeline_fb)
-                                        869.303 1.30e+03 4.61e+05 2.63e+03  62.7
+                                        848.136 1.27e+03 4.61e+05 2.58e+03  58.7
   u_core/u_arb/u_fifo0 (sync_fifo_DATA_W65_ADDR_W4_1)
-                                         32.468  120.273 1.07e+05  260.044   6.2
+                                         32.148  119.359 1.07e+05  258.583   5.9
   u_core/u_arb/u_fifo1 (sync_fifo_DATA_W65_ADDR_W4_0)
-                                         30.350  112.522 1.07e+05  250.164   6.0
+                                         30.526  114.026 1.07e+05  251.978   5.7
 1

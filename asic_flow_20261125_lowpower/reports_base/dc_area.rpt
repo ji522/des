@@ -3,7 +3,7 @@
 Report : area
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:35:11 2026
+Date   : Mon Nov 30 14:01:06 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -13,21 +13,21 @@ Library(s) Used:
     NangateOpenCellLibrary (File: /home/ICer/work/des_arb_cdc_lp_20261125/pdk/nangate45/NangateOpenCellLibrary_typical.db)
 
 Number of ports:                         1147
-Number of nets:                         37724
-Number of cells:                        34988
-Number of combinational cells:          28024
+Number of nets:                         38100
+Number of cells:                        35200
+Number of combinational cells:          28236
 Number of sequential cells:              6959
 Number of macros/black boxes:               0
-Number of buf/inv:                       6986
-Number of references:                      42
+Number of buf/inv:                       7029
+Number of references:                      39
 
-Combinational area:              29655.276410
-Buf/Inv area:                     3828.804030
-Noncombinational area:           32924.947475
+Combinational area:              29894.410418
+Buf/Inv area:                     3855.404030
+Noncombinational area:           32924.415475
 Macro/Black Box area:                0.000000
 Net Interconnect area:      undefined  (Wire load has zero net area)
 
-Total cell area:                 62580.223885
+Total cell area:                 62818.825893
 Total area:                 undefined
 
 Hierarchical area distribution
@@ -38,13 +38,13 @@ Hierarchical area distribution
 Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
                                   Total       Total    national    national    boxes   Design
 --------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------
-des_arb_cdc_top                   62580.2239    100.0   2548.8120   3620.7921  0.0000  des_arb_cdc_top
+des_arb_cdc_top                   62818.8259    100.0   2800.7140   3620.2601  0.0000  des_arb_cdc_top
 u_af0/u_fifo                       8336.9719     13.3   3127.3621   5209.6098  0.0000  async_fifo_DATA_W65_ADDR_W4_1
 u_af1/u_fifo                       8335.9079     13.3   3126.2981   5209.6098  0.0000  async_fifo_DATA_W65_ADDR_W4_0
-u_core/u_arb/u_fifo0               7771.9879     12.4   2999.9481   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_1
-u_core/u_arb/u_fifo1               7770.1259     12.4   2998.0861   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_0
-u_core/u_des/u_axis/u_des         24195.6261     38.7  14854.7701   9340.8561  0.0000  des_pipeline_fb
+u_core/u_arb/u_fifo0               7764.2739     12.4   2992.2341   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_1
+u_core/u_arb/u_fifo1               7764.8059     12.4   2992.7661   4772.0398  0.0000  sync_fifo_DATA_W65_ADDR_W4_0
+u_core/u_des/u_axis/u_des         24195.8921     38.5  14855.0361   9340.8561  0.0000  des_pipeline_fb
 --------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------
-Total                                                  29655.2764  32924.9475  0.0000
+Total                                                  29894.4104  32924.4155  0.0000
 
 1

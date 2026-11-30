@@ -6,7 +6,7 @@ Report : timing
         -max_paths 10
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 17:45:58 2026
+Date   : Mon Nov 30 13:55:13 2026
 ****************************************
 
  # A fanout number of 1000 was used for high fanout net computations.
@@ -662,8 +662,8 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_af0/u_fifo/mem_reg[13][64]/CK (DFF_X1)              0.0000 #   0.0000 r
   u_af0/u_fifo/mem_reg[13][64]/Q (DFF_X1)               0.1044     0.1044 r
-  u_af0/u_fifo/U1603/ZN (OAI22_X1)                      0.0300     0.1344 f
-  u_af0/u_fifo/U1604/ZN (INV_X1)                        0.0223     0.1568 r
+  u_af0/u_fifo/U1613/ZN (OAI22_X1)                      0.0300     0.1344 f
+  u_af0/u_fifo/U1614/ZN (INV_X1)                        0.0223     0.1568 r
   u_af0/u_fifo/mem_reg[13][64]/D (DFF_X1)               0.0090     0.1658 r
   data arrival time                                                0.1658
 
@@ -896,7 +896,7 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_af1/u_fifo/wbin_reg[0]/CK (DFFR_X1)                 0.0000 #   0.0000 r
   u_af1/u_fifo/wbin_reg[0]/QN (DFFR_X1)                 0.0856     0.0856 r
-  u_af1/u_fifo/U2196/ZN (OAI21_X1)                      0.0393     0.1249 f
+  u_af1/u_fifo/U2195/ZN (OAI21_X1)                      0.0393     0.1249 f
   u_af1/u_fifo/wbin_reg[0]/D (DFFR_X1)                  0.0110     0.1360 f
   data arrival time                                                0.1360
 
@@ -930,7 +930,7 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_af1/u_fifo/wbin_reg[1]/CK (DFFR_X1)                 0.0000 #   0.0000 r
   u_af1/u_fifo/wbin_reg[1]/QN (DFFR_X1)                 0.0911     0.0911 r
-  u_af1/u_fifo/U2195/ZN (AOI22_X1)                      0.0397     0.1308 f
+  u_af1/u_fifo/U2194/ZN (AOI22_X1)                      0.0397     0.1308 f
   u_af1/u_fifo/wbin_reg[1]/D (DFFR_X1)                  0.0099     0.1407 f
   data arrival time                                                0.1407
 
@@ -964,7 +964,7 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_af1/u_fifo/wbin_reg[3]/CK (DFFR_X1)                 0.0000 #   0.0000 r
   u_af1/u_fifo/wbin_reg[3]/QN (DFFR_X1)                 0.0969     0.0969 r
-  u_af1/u_fifo/U2230/ZN (OAI21_X1)                      0.0427     0.1396 f
+  u_af1/u_fifo/U2229/ZN (OAI21_X1)                      0.0427     0.1396 f
   u_af1/u_fifo/wbin_reg[3]/D (DFFR_X1)                  0.0099     0.1495 f
   data arrival time                                                0.1495
 
@@ -998,8 +998,8 @@ Wire Load Model Mode: top
   clock network delay (ideal)                           0.0000     0.0000
   u_af1/u_fifo/mem_reg[13][64]/CK (DFF_X1)              0.0000 #   0.0000 r
   u_af1/u_fifo/mem_reg[13][64]/Q (DFF_X1)               0.1044     0.1044 r
-  u_af1/u_fifo/U1614/ZN (OAI22_X1)                      0.0300     0.1344 f
-  u_af1/u_fifo/U1615/ZN (INV_X1)                        0.0223     0.1568 r
+  u_af1/u_fifo/U1607/ZN (OAI22_X1)                      0.0300     0.1344 f
+  u_af1/u_fifo/U1608/ZN (INV_X1)                        0.0223     0.1568 r
   u_af1/u_fifo/mem_reg[13][64]/D (DFF_X1)               0.0090     0.1658 r
   data arrival time                                                0.1658
 

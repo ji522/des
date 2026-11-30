@@ -2,23 +2,23 @@
 Report : qor
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:37:04 2026
+Date   : Mon Nov 30 14:02:25 2026
 ****************************************
 
   Timing Path Group '**async_default**' (max_delay/setup)
   ---------------------------------------------
-  Levels of Logic:                           13
-  Critical Path Length:                    2.76
-  Critical Path Slack:                     1.19
+  Levels of Logic:                           10
+  Critical Path Length:                    2.09
+  Critical Path Slack:                     1.86
   Total Negative Slack:                    0.00
   No. of Violating Paths:                     0
   ---------------------------------------------
 
   Timing Path Group '**clock_gating_default**' (max_delay/setup)
   ---------------------------------------------
-  Levels of Logic:                           18
-  Critical Path Length:                    1.58
-  Critical Path Slack:                     2.25
+  Levels of Logic:                            9
+  Critical Path Length:                    1.48
+  Critical Path Slack:                     2.35
   Total Negative Slack:                    0.00
   No. of Violating Paths:                     0
   ---------------------------------------------
@@ -53,10 +53,10 @@ Date   : Thu Nov 26 14:37:04 2026
   Timing Path Group '**async_default**' (min_delay/hold)
   ---------------------------------------------
   Levels of Logic:                            1
-  Critical Path Length:                    0.25
+  Critical Path Length:                    0.28
   Critical Path Slack:                    -0.13
-  Total Negative Slack:                  -15.36
-  No. of Violating Paths:                   146
+  Total Negative Slack:                  -21.79
+  No. of Violating Paths:                   221
   ---------------------------------------------
 
   Timing Path Group '**clock_gating_default**' (min_delay/hold)
@@ -99,21 +99,21 @@ Date   : Thu Nov 26 14:37:04 2026
   ---------------------------------------------
   Hierarchical Cell Count:                  147
   Hierarchical Port Count:                 1087
-  Leaf Cell Count:                        24239
+  Leaf Cell Count:                        24412
   ---------------------------------------------
 
 
   Area
   ---------------------------------------------
   Net Interconnect area:                   0.00
-  Total cell area:                     52262.17
-  Design Area:                         52262.17
+  Total cell area:                     52452.59
+  Design Area:                         52452.59
   ---------------------------------------------
 
 
   Design Rule Violations
   ---------------------------------------------
-  Total No. of Pins in Design:            94946
+  Total No. of Pins in Design:            95641
   Total DRC Cost:                          0.00
   ---------------------------------------------
 

@@ -7,7 +7,7 @@ Report : power
         -analysis_effort high
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:35:15 2026
+Date   : Mon Nov 30 14:01:10 2026
 ****************************************
 
 
@@ -33,12 +33,12 @@ Power-specific unit information :
     Leakage Power Units = 1nW
 
 
-  Cell Internal Power  =   9.2484 mW   (84%)
-  Net Switching Power  =   1.7381 mW   (16%)
+  Cell Internal Power  =   9.2456 mW   (84%)
+  Net Switching Power  =   1.7470 mW   (16%)
                          ---------
-Total Dynamic Power    =  10.9865 mW  (100%)
+Total Dynamic Power    =  10.9927 mW  (100%)
 
-Cell Leakage Power     =   1.2519 mW
+Cell Leakage Power     =   1.2578 mW
 
 
                  Internal         Switching           Leakage            Total
@@ -48,9 +48,9 @@ io_pad             0.0000            0.0000            0.0000            0.0000 
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
 clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
-register       8.2690e+03          228.6529        5.6264e+05        9.0603e+03  (  74.03%)
+register       8.2740e+03          226.1917        5.6260e+05        9.0628e+03  (  73.98%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational    979.4766        1.5094e+03        6.8930e+05        3.1782e+03  (  25.97%)
+combinational    971.6979        1.5209e+03        6.9517e+05        3.1877e+03  (  26.02%)
 --------------------------------------------------------------------------------------------------
-Total          9.2485e+03 uW     1.7381e+03 uW     1.2519e+06 nW     1.2238e+04 uW
+Total          9.2457e+03 uW     1.7470e+03 uW     1.2578e+06 nW     1.2250e+04 uW
 1

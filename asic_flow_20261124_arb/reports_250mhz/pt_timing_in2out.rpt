@@ -7,39 +7,8 @@ Report : timing
 	-sort_by slack
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:14:38 2026
+Date   : Mon Nov 30 13:51:00 2026
 ****************************************
-
-
-  Startpoint: s_axil_awaddr[8]
-               (input port clocked by clk)
-  Endpoint: s_axil_awready
-               (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                    Incr       Path
-  ---------------------------------------------------------------
-  clock clk (rise edge)                  0.0000     0.0000
-  clock network delay (ideal)            0.0000     0.0000
-  input external delay                   1.0000     1.0000 r
-  s_axil_awaddr[8] (in)                  0.0108     1.0108 r
-  U2393/ZN (NAND2_X1)                    0.0386     1.0494 f
-  U2738/ZN (AOI221_X1)                   0.1003     1.1497 r
-  s_axil_awready (out)                   0.0026     1.1523 r
-  data arrival time                                 1.1523
-
-  clock clk (rise edge)                  4.0000     4.0000
-  clock network delay (ideal)            0.0000     4.0000
-  clock reconvergence pessimism          0.0000     4.0000
-  clock uncertainty                     -0.1000     3.9000
-  output external delay                 -1.0000     2.9000
-  data required time                                2.9000
-  ---------------------------------------------------------------
-  data required time                                2.9000
-  data arrival time                                -1.1523
-  ---------------------------------------------------------------
-  slack (MET)                                       1.7477
 
 
   Startpoint: s_axil_araddr[8]
@@ -54,10 +23,12 @@ Date   : Wed Nov 25 10:14:38 2026
   clock clk (rise edge)                  0.0000     0.0000
   clock network delay (ideal)            0.0000     0.0000
   input external delay                   1.0000     1.0000 f
-  s_axil_araddr[8] (in)                  0.0074     1.0074 f
-  U3890/ZN (AOI221_X1)                   0.0817     1.0891 r
-  s_axil_arready (out)                   0.0021     1.0912 r
-  data arrival time                                 1.0912
+  s_axil_araddr[8] (in)                  0.0057     1.0057 f
+  U4214/ZN (NOR2_X1)                     0.0565     1.0622 r
+  U4234/ZN (INV_X1)                      0.0242     1.0864 f
+  U4235/ZN (AOI21_X1)                    0.0344     1.1208 r
+  s_axil_arready (out)                   0.0021     1.1229 r
+  data arrival time                                 1.1229
 
   clock clk (rise edge)                  4.0000     4.0000
   clock network delay (ideal)            0.0000     4.0000
@@ -67,9 +38,41 @@ Date   : Wed Nov 25 10:14:38 2026
   data required time                                2.9000
   ---------------------------------------------------------------
   data required time                                2.9000
-  data arrival time                                -1.0912
+  data arrival time                                -1.1229
   ---------------------------------------------------------------
-  slack (MET)                                       1.8088
+  slack (MET)                                       1.7771
+
+
+  Startpoint: s_axil_awaddr[8]
+               (input port clocked by clk)
+  Endpoint: s_axil_awready
+               (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  ---------------------------------------------------------------
+  clock clk (rise edge)                  0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  input external delay                   1.0000     1.0000 f
+  s_axil_awaddr[8] (in)                  0.0058     1.0058 f
+  U2395/ZN (NOR2_X1)                     0.0540     1.0598 r
+  U2763/ZN (INV_X1)                      0.0240     1.0838 f
+  U2765/ZN (AOI21_X1)                    0.0292     1.1130 r
+  s_axil_awready (out)                   0.0021     1.1151 r
+  data arrival time                                 1.1151
+
+  clock clk (rise edge)                  4.0000     4.0000
+  clock network delay (ideal)            0.0000     4.0000
+  clock reconvergence pessimism          0.0000     4.0000
+  clock uncertainty                     -0.1000     3.9000
+  output external delay                 -1.0000     2.9000
+  data required time                                2.9000
+  ---------------------------------------------------------------
+  data required time                                2.9000
+  data arrival time                                -1.1151
+  ---------------------------------------------------------------
+  slack (MET)                                       1.7849
 
 
 1

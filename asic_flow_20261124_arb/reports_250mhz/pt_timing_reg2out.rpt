@@ -7,45 +7,8 @@ Report : timing
 	-sort_by slack
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:14:38 2026
+Date   : Mon Nov 30 13:51:00 2026
 ****************************************
-
-
-  Startpoint: u_arb/u_fifo0/count_r_reg[0]
-               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: arb_busy_o (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  u_arb/u_fifo0/count_r_reg[0]/CK (DFFR_X1)             0.0000     0.0000 r
-  u_arb/u_fifo0/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
-  u_arb/u_fifo0/U23/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo0/U14/ZN (NOR2_X1)                        0.0699     0.2264 r
-  U2275/ZN (INV_X1)                                     0.0315     0.2580 f
-  U2277/ZN (OAI211_X1)                                  0.0433     0.3013 r
-  U2162/ZN (NAND2_X1)                                   0.0599     0.3612 f
-  U2196/ZN (INV_X4)                                     0.1822     0.5434 r
-  U2278/ZN (AOI21_X1)                                   0.0801     0.6235 f
-  U2957/ZN (INV_X1)                                     0.0413     0.6649 r
-  U4164/ZN (NAND4_X1)                                   0.0472     0.7120 f
-  arb_busy_o (out)                                      0.0026     0.7146 f
-  data arrival time                                                0.7146
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  output external delay                                -2.0000     1.9000
-  data required time                                               1.9000
-  ------------------------------------------------------------------------------
-  data required time                                               1.9000
-  data arrival time                                               -0.7146
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1854
 
 
   Startpoint: u_des/u_axis/last_rd_ptr_reg[4]
@@ -60,15 +23,15 @@ Date   : Wed Nov 25 10:14:38 2026
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
   u_des/u_axis/last_rd_ptr_reg[4]/CK (DFFR_X1)          0.0000     0.0000 r
-  u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)           0.1060     0.1060 f
-  U2493/ZN (NOR2_X1)                                    0.1224     0.2284 r
-  U2512/ZN (AOI22_X1)                                   0.0554     0.2838 f
-  U2513/ZN (OAI211_X1)                                  0.0465     0.3302 r
-  U2517/ZN (OAI221_X1)                                  0.0470     0.3773 f
-  U2524/ZN (OAI221_X1)                                  0.0647     0.4420 r
-  U2270/ZN (AND3_X1)                                    0.0506     0.4925 r
-  m_axis_tlast (out)                                    0.0021     0.4946 r
-  data arrival time                                                0.4946
+  u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)           0.1116     0.1116 f
+  U2534/ZN (NOR2_X1)                                    0.1259     0.2375 r
+  U2535/ZN (AOI22_X1)                                   0.0554     0.2929 f
+  U2536/ZN (OAI211_X1)                                  0.0465     0.3394 r
+  U2541/ZN (OAI221_X1)                                  0.0470     0.3864 f
+  U2548/ZN (OAI221_X1)                                  0.0628     0.4492 r
+  U2390/ZN (AND3_X1)                                    0.0523     0.5016 r
+  m_axis_tlast (out)                                    0.0021     0.5036 r
+  data arrival time                                                0.5036
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -78,9 +41,43 @@ Date   : Wed Nov 25 10:14:38 2026
   data required time                                               1.9000
   ------------------------------------------------------------------------------
   data required time                                               1.9000
-  data arrival time                                               -0.4946
+  data arrival time                                               -0.5036
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.4054
+  slack (MET)                                                      1.3964
+
+
+  Startpoint: u_arb/u_fifo0/count_r_reg[0]
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: arb_busy_o (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_arb/u_fifo0/count_r_reg[0]/CK (DFFR_X1)             0.0000     0.0000 r
+  u_arb/u_fifo0/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
+  u_arb/u_fifo0/U24/ZN (NAND4_X1)                       0.0581     0.1566 f
+  u_arb/u_fifo0/U20/ZN (NOR2_X1)                        0.0810     0.2375 r
+  U2424/ZN (NOR2_X1)                                    0.0268     0.2644 f
+  U2425/Z (MUX2_X1)                                     0.0865     0.3508 f
+  U2426/ZN (OAI21_X1)                                   0.0857     0.4365 r
+  U4506/ZN (NAND4_X1)                                   0.0540     0.4905 f
+  arb_busy_o (out)                                      0.0026     0.4931 f
+  data arrival time                                                0.4931
+
+  clock clk (rise edge)                                 4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock reconvergence pessimism                         0.0000     4.0000
+  clock uncertainty                                    -0.1000     3.9000
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
+  ------------------------------------------------------------------------------
+  data required time                                               1.9000
+  data arrival time                                               -0.4931
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      1.4069
 
 
   Startpoint: u_arb/u_fifo0/count_r_reg[0]
@@ -96,9 +93,9 @@ Date   : Wed Nov 25 10:14:38 2026
   clock network delay (ideal)                           0.0000     0.0000
   u_arb/u_fifo0/count_r_reg[0]/CK (DFFR_X1)             0.0000     0.0000 r
   u_arb/u_fifo0/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
-  u_arb/u_fifo0/U23/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo0/U140/ZN (NOR2_X1)                       0.0787     0.2353 r
-  U2381/ZN (NOR2_X1)                                    0.0358     0.2712 f
+  u_arb/u_fifo0/U24/ZN (NAND4_X1)                       0.0581     0.1566 f
+  u_arb/u_fifo0/U25/ZN (NOR2_X1)                        0.0787     0.2353 r
+  U2417/ZN (NOR2_X1)                                    0.0358     0.2712 f
   s0_axis_tready (out)                                  0.0031     0.2743 f
   data arrival time                                                0.2743
 
@@ -128,9 +125,9 @@ Date   : Wed Nov 25 10:14:38 2026
   clock network delay (ideal)                           0.0000     0.0000
   u_arb/u_fifo1/count_r_reg[0]/CK (DFFR_X1)             0.0000     0.0000 r
   u_arb/u_fifo1/count_r_reg[0]/QN (DFFR_X1)             0.0985     0.0985 r
-  u_arb/u_fifo1/U27/ZN (NAND4_X1)                       0.0581     0.1566 f
-  u_arb/u_fifo1/U28/ZN (NOR2_X1)                        0.0787     0.2353 r
-  U2387/ZN (NOR2_X1)                                    0.0358     0.2712 f
+  u_arb/u_fifo1/U26/ZN (NAND4_X1)                       0.0581     0.1566 f
+  u_arb/u_fifo1/U27/ZN (NOR2_X1)                        0.0787     0.2353 r
+  U2418/ZN (NOR2_X1)                                    0.0358     0.2712 f
   s1_axis_tready (out)                                  0.0031     0.2743 f
   data arrival time                                                0.2743
 
@@ -159,8 +156,8 @@ Date   : Wed Nov 25 10:14:38 2026
   clock network delay (ideal)                           0.0000     0.0000
   u_arb_regs/irq_status_r_reg[4]/CK (DFFR_X1)           0.0000     0.0000 r
   u_arb_regs/irq_status_r_reg[4]/Q (DFFR_X1)            0.1052     0.1052 f
-  U2601/ZN (AOI22_X1)                                   0.0577     0.1629 r
-  U2602/ZN (NAND3_X1)                                   0.0309     0.1938 f
+  U2621/ZN (AOI22_X1)                                   0.0575     0.1627 r
+  U2623/ZN (NAND3_X1)                                   0.0312     0.1938 f
   irq_o (out)                                           0.0021     0.1959 f
   data arrival time                                                0.1959
 
@@ -191,9 +188,9 @@ Date   : Wed Nov 25 10:14:38 2026
   u_des/u_axis/u_des/u_key_ram_gen/keys_ready_o_reg/CK (DFFR_X1)
                                                         0.0000     0.0000 r
   u_des/u_axis/u_des/u_key_ram_gen/keys_ready_o_reg/Q (DFFR_X1)
-                                                        0.1194     0.1194 r
-  ready_key_o (out)                                     0.0031     0.1225 r
-  data arrival time                                                0.1225
+                                                        0.1197     0.1197 r
+  ready_key_o (out)                                     0.0031     0.1228 r
+  data arrival time                                                0.1228
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
@@ -203,9 +200,9 @@ Date   : Wed Nov 25 10:14:38 2026
   data required time                                               1.9000
   ------------------------------------------------------------------------------
   data required time                                               1.9000
-  data arrival time                                               -0.1225
+  data arrival time                                               -0.1228
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.7775
+  slack (MET)                                                      1.7772
 
 
   Startpoint: u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[24]

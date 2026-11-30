@@ -7,7 +7,7 @@ Report : timing
 	-sort_by slack
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:37:04 2026
+Date   : Mon Nov 30 14:02:25 2026
 ****************************************
 
 Warning: There are 147 invalid end points for constrained paths. (UITE-416)
@@ -132,36 +132,6 @@ Warning: There are 147 invalid end points for constrained paths. (UITE-416)
   slack (MET)                                                      0.0274
 
 
-  Startpoint: u_af0/u_fifo/rbin_reg[0]
-               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_af0/u_fifo/rbin_reg[0]
-               (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: min
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  u_af0/u_fifo/rbin_reg[0]/CK (DFFR_X1)                 0.0000     0.0000 r
-  u_af0/u_fifo/rbin_reg[0]/QN (DFFR_X1)                 0.0954     0.0954 r
-  u_af0/u_fifo/rbin_reg[0]/D (DFFR_X1)                  0.0127     0.1080 r
-  data arrival time                                                0.1080
-
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  clock reconvergence pessimism                         0.0000     0.0000
-  clock uncertainty                                     0.0500     0.0500
-  u_af0/u_fifo/rbin_reg[0]/CK (DFFR_X1)                            0.0500 r
-  library hold time                                     0.0222     0.0722
-  data required time                                               0.0722
-  ------------------------------------------------------------------------------
-  data required time                                               0.0722
-  data arrival time                                               -0.1080
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      0.0359
-
-
   Startpoint: u_af1/u_fifo/rbin_reg[0]
                (rising edge-triggered flip-flop clocked by clk)
   Endpoint: u_af1/u_fifo/rbin_reg[0]
@@ -192,9 +162,9 @@ Warning: There are 147 invalid end points for constrained paths. (UITE-416)
   slack (MET)                                                      0.0359
 
 
-  Startpoint: u_core/u_arb/u_fifo0/wr_ptr_reg[0]
+  Startpoint: u_af0/u_fifo/rbin_reg[0]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_arb/u_fifo0/wr_ptr_reg[0]
+  Endpoint: u_af0/u_fifo/rbin_reg[0]
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: min
@@ -203,23 +173,23 @@ Warning: There are 147 invalid end points for constrained paths. (UITE-416)
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/CK (DFFR_X1)       0.0000     0.0000 r
-  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/QN (DFFR_X1)       0.0956     0.0956 r
-  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/D (DFFR_X1)        0.0127     0.1083 r
-  data arrival time                                                0.1083
+  u_af0/u_fifo/rbin_reg[0]/CK (DFFR_X1)                 0.0000     0.0000 r
+  u_af0/u_fifo/rbin_reg[0]/QN (DFFR_X1)                 0.0954     0.0954 r
+  u_af0/u_fifo/rbin_reg[0]/D (DFFR_X1)                  0.0127     0.1080 r
+  data arrival time                                                0.1080
 
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
   clock reconvergence pessimism                         0.0000     0.0000
   clock uncertainty                                     0.0500     0.0500
-  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/CK (DFFR_X1)                  0.0500 r
+  u_af0/u_fifo/rbin_reg[0]/CK (DFFR_X1)                            0.0500 r
   library hold time                                     0.0222     0.0722
   data required time                                               0.0722
   ------------------------------------------------------------------------------
   data required time                                               0.0722
-  data arrival time                                               -0.1083
+  data arrival time                                               -0.1080
   ------------------------------------------------------------------------------
-  slack (MET)                                                      0.0360
+  slack (MET)                                                      0.0359
 
 
   Startpoint: u_core/u_arb/u_fifo1/wr_ptr_reg[0]
@@ -243,6 +213,36 @@ Warning: There are 147 invalid end points for constrained paths. (UITE-416)
   clock reconvergence pessimism                         0.0000     0.0000
   clock uncertainty                                     0.0500     0.0500
   u_core/u_arb/u_fifo1/wr_ptr_reg[0]/CK (DFFR_X1)                  0.0500 r
+  library hold time                                     0.0222     0.0722
+  data required time                                               0.0722
+  ------------------------------------------------------------------------------
+  data required time                                               0.0722
+  data arrival time                                               -0.1083
+  ------------------------------------------------------------------------------
+  slack (MET)                                                      0.0360
+
+
+  Startpoint: u_core/u_arb/u_fifo0/wr_ptr_reg[0]
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/u_arb/u_fifo0/wr_ptr_reg[0]
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/CK (DFFR_X1)       0.0000     0.0000 r
+  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/QN (DFFR_X1)       0.0956     0.0956 r
+  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/D (DFFR_X1)        0.0127     0.1083 r
+  data arrival time                                                0.1083
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  clock reconvergence pessimism                         0.0000     0.0000
+  clock uncertainty                                     0.0500     0.0500
+  u_core/u_arb/u_fifo0/wr_ptr_reg[0]/CK (DFFR_X1)                  0.0500 r
   library hold time                                     0.0222     0.0722
   data required time                                               0.0722
   ------------------------------------------------------------------------------

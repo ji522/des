@@ -4,7 +4,7 @@ Report         : guidance
 Reference      : r:/WORK/des_arb_cdc_top
 Implementation : i:/WORK/des_arb_cdc_top
 Version        : O-2018.06-SP1
-Date           : Wed Nov 25 17:47:19 2026
+Date           : Mon Nov 30 13:56:22 2026
 **************************************************
                                          Status
 Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
@@ -22,7 +22,7 @@ merge               :          3          0          0          0          3
 reg_constant        :          2          0          0          0          2
 reg_merging         :          4          0          0          0          4
 replace             :          4          0          0          0          4
-ungroup             :         30          0          0          0         30
+ungroup             :         31          0          0          0         31
 uniquify            :          3          0          0          0          3
 ununiquify          :          1          0          0          0          1
 

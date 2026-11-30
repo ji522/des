@@ -7,7 +7,7 @@ Report : timing
 	-sort_by slack
 Design : des_arb_soc_top
 Version: O-2018.06-SP1
-Date   : Wed Nov 25 10:11:46 2026
+Date   : Mon Nov 30 13:48:36 2026
 ****************************************
 
 
@@ -24,11 +24,11 @@ Date   : Wed Nov 25 10:11:46 2026
   clock network delay (ideal)            0.0000     0.0000
   input external delay                   1.0000     1.0000 f
   s_axil_awaddr[8] (in)                  0.0058     1.0058 f
-  U2180/ZN (NOR2_X1)                     0.0504     1.0562 r
-  U2802/ZN (INV_X1)                      0.0239     1.0802 f
-  U2804/ZN (AOI21_X1)                    0.0397     1.1199 r
-  s_axil_awready (out)                   0.0026     1.1225 r
-  data arrival time                                 1.1225
+  U2340/ZN (NOR2_X1)                     0.0540     1.0598 r
+  U2731/ZN (INV_X1)                      0.0240     1.0838 f
+  U2733/ZN (AOI21_X1)                    0.0292     1.1130 r
+  s_axil_awready (out)                   0.0021     1.1151 r
+  data arrival time                                 1.1151
 
   clock clk (rise edge)                 10.0000    10.0000
   clock network delay (ideal)            0.0000    10.0000
@@ -38,9 +38,9 @@ Date   : Wed Nov 25 10:11:46 2026
   data required time                                8.9000
   ---------------------------------------------------------------
   data required time                                8.9000
-  data arrival time                                -1.1225
+  data arrival time                                -1.1151
   ---------------------------------------------------------------
-  slack (MET)                                       7.7775
+  slack (MET)                                       7.7849
 
 
   Startpoint: s_axil_araddr[8]
@@ -56,11 +56,11 @@ Date   : Wed Nov 25 10:11:46 2026
   clock network delay (ideal)            0.0000     0.0000
   input external delay                   1.0000     1.0000 f
   s_axil_araddr[8] (in)                  0.0057     1.0057 f
-  U3838/ZN (NOR2_X1)                     0.0444     1.0501 r
-  U3862/ZN (INV_X1)                      0.0238     1.0739 f
-  U3863/ZN (AOI21_X1)                    0.0336     1.1075 r
-  s_axil_arready (out)                   0.0021     1.1095 r
-  data arrival time                                 1.1095
+  U4234/ZN (NOR2_X1)                     0.0480     1.0536 r
+  U4256/ZN (INV_X1)                      0.0239     1.0776 f
+  U4257/ZN (AOI21_X1)                    0.0338     1.1114 r
+  s_axil_arready (out)                   0.0021     1.1134 r
+  data arrival time                                 1.1134
 
   clock clk (rise edge)                 10.0000    10.0000
   clock network delay (ideal)            0.0000    10.0000
@@ -70,9 +70,9 @@ Date   : Wed Nov 25 10:11:46 2026
   data required time                                8.9000
   ---------------------------------------------------------------
   data required time                                8.9000
-  data arrival time                                -1.1095
+  data arrival time                                -1.1134
   ---------------------------------------------------------------
-  slack (MET)                                       7.7905
+  slack (MET)                                       7.7866
 
 
 1

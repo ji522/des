@@ -7,449 +7,325 @@ Report : timing
 	-sort_by slack
 Design : des_arb_cdc_top
 Version: O-2018.06-SP1
-Date   : Thu Nov 26 14:37:04 2026
+Date   : Mon Nov 30 14:02:25 2026
 ****************************************
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/last_rd_ptr_reg[4]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[3]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tlast
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[3]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/last_rd_ptr_reg[4]/CK (DFFR_X1)   0.0000     0.0000 r
+  u_core/u_des/u_axis/last_rd_ptr_reg[4]/Q (DFFR_X1)    0.1329     0.1329 r
+  U4010/ZN (NAND2_X1)                                   0.0532     0.1862 f
+  U4011/ZN (INV_X1)                                     0.0525     0.2386 r
+  U4013/ZN (AOI22_X1)                                   0.0350     0.2737 f
+  U4014/ZN (OAI211_X1)                                  0.0449     0.3186 r
+  U4019/ZN (OAI221_X1)                                  0.0470     0.3656 f
+  U4026/ZN (OAI221_X1)                                  0.0675     0.4332 r
+  U4040/ZN (AND3_X1)                                    0.0524     0.4856 r
+  m_axis_tlast (out)                                    0.0021     0.4876 r
+  data arrival time                                                0.4876
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[3]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.4876
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.4124
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: s_axil_awaddr[8]
+               (input port clocked by clk)
+  Endpoint: s_axil_awready
+               (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  ---------------------------------------------------------------
+  clock clk (rise edge)                  0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  input external delay                   1.0000     1.0000 f
+  s_axil_awaddr[8] (in)                  0.0068     1.0068 f
+  U3823/ZN (NOR3_X1)                     0.0667     1.0735 r
+  U5290/ZN (INV_X1)                      0.0248     1.0983 f
+  U5291/ZN (OAI21_X1)                    0.0341     1.1324 r
+  s_axil_awready (out)                   0.0026     1.1350 r
+  data arrival time                                 1.1350
+
+  clock clk (rise edge)                  4.0000     4.0000
+  clock network delay (ideal)            0.0000     4.0000
+  clock reconvergence pessimism          0.0000     4.0000
+  clock uncertainty                     -0.1000     3.9000
+  output external delay                 -1.0000     2.9000
+  data required time                                2.9000
+  ---------------------------------------------------------------
+  data required time                                2.9000
+  data arrival time                                -1.1350
+  ---------------------------------------------------------------
+  slack (MET)                                       1.7650
+
+
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/valid_o_reg
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[7].u_round/L_o_reg[1]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tvalid
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U61/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U62/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[7].u_round/L_o_reg[1]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/valid_o_reg/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/valid_o_reg/Q (DFFR_X1)
+                                                        0.1197     0.1197 r
+  m_axis_tvalid (out)                                   0.0031     0.1227 r
+  data arrival time                                                0.1227
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[7].u_round/L_o_reg[1]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1227
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7773
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[24]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[3].u_round/L_o_reg[9]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[63]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[3].u_round/L_o_reg[9]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[24]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[24]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[63] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[3].u_round/L_o_reg[9]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[24]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[22]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[62]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U61/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U62/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[22]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[24]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[24]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[62] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[22]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[16]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[15]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[61]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U61/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U62/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[15]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[16]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[16]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[61] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[15]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[16]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[31]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[60]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[31]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[16]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[16]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[60] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[5].u_round/L_o_reg[31]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[8]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[10]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[59]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[10]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[8]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[8]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[59] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[10]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[8]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[13]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[58]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[13]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[8]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/R_o_reg[8]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[58] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[9].u_round/L_o_reg[13]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
 
-  Startpoint: u_core/u_des/rst_sync_r_reg
+  Startpoint: u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[0]
                (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[21]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
+  Endpoint: m_axis_tdata[57]
+               (output port clocked by clk)
+  Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
   clock clk (rise edge)                                 0.0000     0.0000
   clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U58/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U59/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[21]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[0]/CK (DFFR_X1)
+                                                        0.0000     0.0000 r
+  u_core/u_des/u_axis/u_des/pipe_stages[15].u_round/L_o_reg[0]/Q (DFFR_X1)
+                                                        0.1091     0.1091 r
+  m_axis_tdata[57] (out)                                0.0021     0.1111 r
+  data arrival time                                                0.1111
 
   clock clk (rise edge)                                 4.0000     4.0000
   clock network delay (ideal)                           0.0000     4.0000
   clock reconvergence pessimism                         0.0000     4.0000
   clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[10].u_round/L_o_reg[21]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
+  output external delay                                -2.0000     1.9000
+  data required time                                               1.9000
   ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
+  data required time                                               1.9000
+  data arrival time                                               -0.1111
   ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
+  slack (MET)                                                      1.7889
 
-
-  Startpoint: u_core/u_des/rst_sync_r_reg
-               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: u_core/u_des/u_axis/u_des/pipe_stages[12].u_round/L_o_reg[10]
-               (recovery check against rising-edge clock clk)
-  Path Group: **async_default**
-  Path Type: max
-
-  Point                                                   Incr       Path
-  ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  u_core/u_des/rst_sync_r_reg/CK (DFFR_X1)              0.0000     0.0000 r
-  u_core/u_des/rst_sync_r_reg/QN (DFFR_X1)              0.0882     0.0882 f
-  U1410/ZN (INV_X4)                                     0.1959     0.2840 r
-  u_core/u_des/u_axis/u_des/U33/Z (CLKBUF_X1)           0.2289     0.5129 r
-  u_core/u_des/u_axis/u_des/U41/Z (CLKBUF_X1)           0.2222     0.7351 r
-  u_core/u_des/u_axis/u_des/U42/Z (CLKBUF_X1)           0.2222     0.9573 r
-  u_core/u_des/u_axis/u_des/U34/Z (CLKBUF_X1)           0.2222     1.1795 r
-  u_core/u_des/u_axis/u_des/U43/Z (CLKBUF_X1)           0.2198     1.3993 r
-  u_core/u_des/u_axis/u_des/U54/Z (CLKBUF_X1)           0.2219     1.6212 r
-  u_core/u_des/u_axis/u_des/U55/Z (CLKBUF_X1)           0.2222     1.8434 r
-  u_core/u_des/u_axis/u_des/U56/Z (CLKBUF_X1)           0.2222     2.0656 r
-  u_core/u_des/u_axis/u_des/U57/Z (CLKBUF_X1)           0.2198     2.2853 r
-  u_core/u_des/u_axis/u_des/U61/Z (CLKBUF_X1)           0.2219     2.5072 r
-  u_core/u_des/u_axis/u_des/U62/Z (CLKBUF_X1)           0.2182     2.7254 r
-  u_core/u_des/u_axis/u_des/pipe_stages[12].u_round/L_o_reg[10]/RN (DFFR_X1)
-                                                        0.0337     2.7591 r
-  data arrival time                                                2.7591
-
-  clock clk (rise edge)                                 4.0000     4.0000
-  clock network delay (ideal)                           0.0000     4.0000
-  clock reconvergence pessimism                         0.0000     4.0000
-  clock uncertainty                                    -0.1000     3.9000
-  u_core/u_des/u_axis/u_des/pipe_stages[12].u_round/L_o_reg[10]/CK (DFFR_X1)
-                                                                   3.9000 r
-  library recovery time                                 0.0453     3.9453
-  data required time                                               3.9453
-  ------------------------------------------------------------------------------
-  data required time                                               3.9453
-  data arrival time                                               -2.7591
-  ------------------------------------------------------------------------------
-  slack (MET)                                                      1.1861
-
-Warning: report_timing has satisfied the max_paths criteria. There are 8531 further endpoints which have paths of interest with slack less than 100.0000 that were not considered when generating this report. (UITE-502)
+Warning: report_timing has satisfied the max_paths criteria. There are 9019 further endpoints which have paths of interest with slack less than 100.0000 that were not considered when generating this report. (UITE-502)
 
 1

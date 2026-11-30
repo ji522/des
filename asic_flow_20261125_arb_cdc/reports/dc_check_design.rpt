@@ -2,7 +2,7 @@
 ****************************************
 check_design summary:
 Version:     O-2018.06-SP1
-Date:        Wed Nov 25 17:43:28 2026
+Date:        Mon Nov 30 13:53:38 2026
 ****************************************
 
                    Name                                            Total
@@ -13,8 +13,8 @@ Inputs/Outputs                                                    448
     Shorted outputs (LINT-31)                                     106
     Constant outputs (LINT-52)                                      8
 
-Cells                                                              27
-    Cells do not drive (LINT-1)                                    15
+Cells                                                              31
+    Cells do not drive (LINT-1)                                    19
     Connected to power or ground (LINT-32)                         10
     Nets connected to multiple pins on same cell (LINT-33)          2
 
@@ -22,14 +22,18 @@ Nets                                                                7
     Unloaded nets (LINT-2)                                          7
 --------------------------------------------------------------------------------
 
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2952' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2956' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2962' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2965' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2971' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2975' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2981' does not drive any nets. (LINT-1)
-Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C2984' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3272' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3307' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3344' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3382' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3417' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3453' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3491' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3526' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3563' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3601' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3636' does not drive any nets. (LINT-1)
+Warning: In design 'axis_arb2_DATA_W64_FIFO_AW4', cell 'C3672' does not drive any nets. (LINT-1)
 Warning: In design 'sync_fifo_DATA_W65_ADDR_W4', cell 'C2250' does not drive any nets. (LINT-1)
 Warning: In design 'sync_fifo_DATA_W65_ADDR_W4', cell 'C2252' does not drive any nets. (LINT-1)
 Warning: In design 'des_axis_wrap_LAST_FIFO_AW5', cell 'C339' does not drive any nets. (LINT-1)
